@@ -38,4 +38,4 @@ docker compose up -d --wait
 
 ## 更多
 
-完整的配置、语音、用户管理和故障排查说明见 [README.md](README.md)。问题和想法请到 [Discussions](https://github.com/xiant10/t10-quickstart/discussions)；商务合作请联系 [hi@tacten.ai](mailto:hi@tacten.ai)。
+完整的配置、语音、用户管理和故障排查说明见 [README.md](README.md)。问题和想法请到 [Discussions](https://github.com/xiant10/t10-quickstart/discussions)。

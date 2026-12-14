@@ -55,7 +55,7 @@ The [full stack](#run-everything) adds services that ship as prebuilt images onl
 
 **Make it yours:** [t10-template](https://github.com/xiant10/t10-template) starts a project that adds your own business app, such as a CRM, on these images, with tools your agents can use under the same permissions.
 
-**Paid add-on: operations and an SRE agent.** For platform administrators: health checks, playbooks and an SRE agent in the console that investigates problems such as a failed conversation or stalled agent work. Its tools only read, and coding agents such as Claude Code can use them over MCP. It isn't part of this repository: write to [hi@tacten.ai](mailto:hi@tacten.ai).
+**Paid add-on: operations and an SRE agent.** For platform administrators: health checks, playbooks and an SRE agent in the console that investigates problems such as a failed conversation or stalled agent work. Its tools only read, and coding agents such as Claude Code can use them over MCP. It isn't part of this repository.
 
 ---
 
@@ -93,8 +93,6 @@ A task on that workflow shows the stage it's at and who holds it, what the last 
 **As a platform administrator**: the platform console, where every tenant, user, agent pool and model call is managed. This is its Fleet page: the agent pools, how many replicas are ready, and the routing revision that is live. It comes with the [full stack](#run-everything).
 
 ![The t10 platform console, on its Fleet page: agent pools, ready replicas and the live routing revision](docs/images/platform-console.png)
-
-**Want to talk it through, or see a guided demo?** Write to [hi@tacten.ai](mailto:hi@tacten.ai).
 
 ---
 
@@ -421,10 +419,6 @@ To build from your own checkouts, put them beside this folder, using the repo na
 ```sh
 docker compose -f compose.yml -f compose.dev.yml up -d --build --wait
 ```
-
-## Contact
-
-Questions, feedback, a guided demo or commercial enquiries: [hi@tacten.ai](mailto:hi@tacten.ai).
 
 ## License
 
