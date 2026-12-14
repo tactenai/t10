@@ -2,9 +2,9 @@
 
 **Self-hosted, multi-tenant AI agents that act with each person's own permissions, and whose work you can confirm or undo.**
 
-[![Release](https://img.shields.io/github/v/tag/xiant10/t10-quickstart?label=release&sort=date)](https://github.com/xiant10/t10-quickstart/releases)
+[![Release](https://img.shields.io/github/v/tag/tactenai/t10-quickstart?label=release&sort=date)](https://github.com/tactenai/t10-quickstart/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-[![Discussions](https://img.shields.io/github/discussions/xiant10/t10-quickstart)](https://github.com/xiant10/t10-quickstart/discussions)
+[![Discussions](https://img.shields.io/github/discussions/tactenai/t10-quickstart)](https://github.com/tactenai/t10-quickstart/discussions)
 [![Hosted demo](https://img.shields.io/badge/demo-try%20it-brightgreen)](#try-the-hosted-demo)
 
 Each person signs in to their company's **tenant** and chats or talks with an agent in a browser. The agent does real work for them, such as creating and routing tasks, answering from the team's documents and joining a live call, with exactly the permissions of the person who asked.
@@ -22,12 +22,12 @@ This repository is the fastest way to see it ([中文说明](README.zh-CN.md), [
 - **You stay in charge.** What the agent creates is listed under **Done for you** with **Undo** for 24 hours. Edits, comments and sends wait for your **Confirm**, unless you let it act without asking.
 - **Built for a team, not one user.** Tenants, members, roles, work groups with workflows, and agents that join the team as teammates and take work as tasks (full stack).
 - **Text and voice in one conversation.** Type, send a voice message, or start a live WebRTC call with barge-in; it's the same conversation (full stack).
-- **Open protocols.** Agents use tools over [MCP](https://modelcontextprotocol.io), talk to any OpenAI-compatible model or Anthropic's Messages API, and your own business apps plug in as MCP tools ([t10-template](https://github.com/xiant10/t10-template)).
-- **Runs anywhere Docker does.** Compose for a laptop, Kubernetes for a cluster, both rendered from one config file by [t10-deploy](https://github.com/xiant10/t10-deploy).
+- **Open protocols.** Agents use tools over [MCP](https://modelcontextprotocol.io), talk to any OpenAI-compatible model or Anthropic's Messages API, and your own business apps plug in as MCP tools ([t10-template](https://github.com/tactenai/t10-template)).
+- **Runs anywhere Docker does.** Compose for a laptop, Kubernetes for a cluster, both rendered from one config file by [t10-deploy](https://github.com/tactenai/t10-deploy).
 
 ### What's open source
 
-The [light stack](#run-it-yourself) is built entirely from open-source repositories under Apache 2.0: [workbench](https://github.com/xiant10/workbench), [auth-server](https://github.com/xiant10/auth-server), [agent-pi](https://github.com/xiant10/agent-pi) and [t10-collab](https://github.com/xiant10/t10-collab). So are [agent-ti](https://github.com/xiant10/agent-ti), [t10-livekit-agent](https://github.com/xiant10/t10-livekit-agent), [t10-deploy](https://github.com/xiant10/t10-deploy), [t10-modkit](https://github.com/xiant10/t10-modkit), [t10-template](https://github.com/xiant10/t10-template) and [t10-mac-client](https://github.com/xiant10/t10-mac-client).
+The [light stack](#run-it-yourself) is built entirely from open-source repositories under Apache 2.0: [workbench](https://github.com/tactenai/workbench), [auth-server](https://github.com/tactenai/auth-server), [agent-pi](https://github.com/tactenai/agent-pi) and [t10-collab](https://github.com/tactenai/t10-collab). So are [agent-ti](https://github.com/tactenai/agent-ti), [t10-livekit-agent](https://github.com/tactenai/t10-livekit-agent), [t10-deploy](https://github.com/tactenai/t10-deploy), [t10-modkit](https://github.com/tactenai/t10-modkit), [t10-template](https://github.com/tactenai/t10-template) and [t10-mac-client](https://github.com/tactenai/t10-mac-client).
 
 The [full stack](#run-everything) adds services that ship as prebuilt images only, for now: `ai-gateway`, `t10-agent-control`, `t10-automations`, `t10-console`, `t10-knowledge`, `t10-memory` and the `t10-agents` configuration. The operations add-on is a separate paid product.
 
@@ -53,7 +53,7 @@ The [full stack](#run-everything) adds services that ship as prebuilt images onl
 - **Talk to it.** Send a voice message and watch the words appear as you speak, or start a live call.
 - **See and control model use.** Every model call is audited in the platform console, and a tenant can use its own model keys.
 
-**Make it yours:** [t10-template](https://github.com/xiant10/t10-template) starts a project that adds your own business app, such as a CRM, on these images, with tools your agents can use under the same permissions.
+**Make it yours:** [t10-template](https://github.com/tactenai/t10-template) starts a project that adds your own business app, such as a CRM, on these images, with tools your agents can use under the same permissions.
 
 **Paid add-on: operations and an SRE agent.** For platform administrators: health checks, playbooks and an SRE agent in the console that investigates problems such as a failed conversation or stalled agent work. Its tools only read, and coding agents such as Claude Code can use them over MCP. It isn't part of this repository.
 
@@ -107,7 +107,7 @@ A task on that workflow shows the stage it's at and who holds it, what the last 
 ### Start it
 
 ```sh
-git clone https://github.com/xiant10/t10-quickstart.git
+git clone https://github.com/tactenai/t10-quickstart.git
 cd t10-quickstart
 cp .env.example .env
 ```
@@ -118,7 +118,7 @@ Set your model provider credentials in `.env`, then start the stack:
 docker compose up -d --wait
 ```
 
-Docker Compose loads `compose.yml`, which pulls pre-built multi-architecture images from GitHub Container Registry (`ghcr.io`) and seeds the default admin account. Each image is pinned by the commit it was built from, and each [release tag](https://github.com/xiant10/t10-quickstart/tags) marks a set that was checked together.
+Docker Compose loads `compose.yml`, which pulls pre-built multi-architecture images from GitHub Container Registry (`ghcr.io`) and seeds the default admin account. Each image is pinned by the commit it was built from, and each [release tag](https://github.com/tactenai/t10-quickstart/tags) marks a set that was checked together.
 
 The one-shot `seed` service exits after creating the sample tenant and administrator, which is expected.
 
@@ -187,7 +187,7 @@ The full stack runs every module but workspaces (`sandbox`), which you add by ch
 
 ### Choose what runs
 
-Both Compose files are written by [t10-deploy](https://github.com/xiant10/t10-deploy) from `t10.light.yaml` and `t10.all.yaml`. To run your own choice of modules, let `./t10` write a `t10.yaml` for you, then check it, write it and start it. `./t10` downloads t10-deploy once (the version in `.t10-deploy-version`, checked against its checksums) into `~/.t10/bin/`, so you need nothing but Docker: no Go, no build.
+Both Compose files are written by [t10-deploy](https://github.com/tactenai/t10-deploy) from `t10.light.yaml` and `t10.all.yaml`. To run your own choice of modules, let `./t10` write a `t10.yaml` for you, then check it, write it and start it. `./t10` downloads t10-deploy once (the version in `.t10-deploy-version`, checked against its checksums) into `~/.t10/bin/`, so you need nothing but Docker: no Go, no build.
 
 ```sh
 ./t10 init                     # asks a few questions, writes a commented t10.yaml
@@ -199,7 +199,7 @@ Both Compose files are written by [t10-deploy](https://github.com/xiant10/t10-de
 ./t10 upgrade                  # what moving to a newer release would change
 ```
 
-A module that needs another turns it on, and `plan` says why: `ti` brings `gateway`. Keys stay in `.env`, written `${NAME}` in the config. `./t10 down`, `status` and `logs` manage the stack, and `docker compose -f .t10/compose.yml ...` works as on any Compose file. [t10-deploy's `docs/commands.md`](https://github.com/xiant10/t10-deploy/blob/main/docs/commands.md) lists every command; `T10_DEPLOY_IMAGE` runs a t10-deploy image instead of the binary.
+A module that needs another turns it on, and `plan` says why: `ti` brings `gateway`. Keys stay in `.env`, written `${NAME}` in the config. `./t10 down`, `status` and `logs` manage the stack, and `docker compose -f .t10/compose.yml ...` works as on any Compose file. [t10-deploy's `docs/commands.md`](https://github.com/tactenai/t10-deploy/blob/main/docs/commands.md) lists every command; `T10_DEPLOY_IMAGE` runs a t10-deploy image instead of the binary.
 
 | Module | What it adds |
 | --- | --- |
@@ -216,7 +216,7 @@ A module that needs another turns it on, and `plan` says why: `ti` brings `gatew
 | `tools` | `ai-gateway-tools`: tenant connectors, tool policy and the tool audit |
 | `external-agents` | Coding agents outside t10 as teammates that take tasks |
 
-Every setting is in t10-deploy's [docs/modules.md](https://github.com/xiant10/t10-deploy/blob/main/docs/modules.md).
+Every setting is in t10-deploy's [docs/modules.md](https://github.com/tactenai/t10-deploy/blob/main/docs/modules.md).
 
 ---
 

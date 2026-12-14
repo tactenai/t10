@@ -14,15 +14,15 @@
 - **你始终说了算。** 智能体创建的内容列在**已替你完成**下，24 小时内可**撤销**；编辑、评论和发送会等你**确认**，除非你允许它直接执行。
 - **为团队设计。** 租户、成员、角色、带流程的工作组，以及作为队友加入团队、以任务形式接活的智能体（完整版）。
 - **文字和语音是同一个对话。** 打字、发语音消息，或发起支持打断的实时 WebRTC 通话（完整版）。
-- **开放协议。** 工具走 [MCP](https://modelcontextprotocol.io)，模型可用任何 OpenAI 兼容接口或 Anthropic Messages API；你自己的业务应用可作为 MCP 工具接入（[t10-template](https://github.com/xiant10/t10-template)）。
-- **有 Docker 就能跑。** 笔记本上用 Compose，集群上用 Kubernetes，都由 [t10-deploy](https://github.com/xiant10/t10-deploy) 从同一个配置文件生成。
+- **开放协议。** 工具走 [MCP](https://modelcontextprotocol.io)，模型可用任何 OpenAI 兼容接口或 Anthropic Messages API；你自己的业务应用可作为 MCP 工具接入（[t10-template](https://github.com/tactenai/t10-template)）。
+- **有 Docker 就能跑。** 笔记本上用 Compose，集群上用 Kubernetes，都由 [t10-deploy](https://github.com/tactenai/t10-deploy) 从同一个配置文件生成。
 
 ## 五分钟上手
 
 需要 Docker（Compose 2.24.4 及以上）和一个支持工具调用的 OpenAI 兼容模型的 API Key。
 
 ```sh
-git clone https://github.com/xiant10/t10-quickstart.git
+git clone https://github.com/tactenai/t10-quickstart.git
 cd t10-quickstart
 cp .env.example .env      # 在 .env 中填入模型服务商的凭据
 docker compose up -d --wait
@@ -34,8 +34,8 @@ docker compose up -d --wait
 
 ## 开源范围
 
-轻量版完全由 Apache 2.0 开源仓库组成：[workbench](https://github.com/xiant10/workbench)、[auth-server](https://github.com/xiant10/auth-server)、[agent-pi](https://github.com/xiant10/agent-pi)、[t10-collab](https://github.com/xiant10/t10-collab)。完整版另外包含若干目前仅以预构建镜像发布的服务，详见[英文说明](README.md#whats-open-source)。
+轻量版完全由 Apache 2.0 开源仓库组成：[workbench](https://github.com/tactenai/workbench)、[auth-server](https://github.com/tactenai/auth-server)、[agent-pi](https://github.com/tactenai/agent-pi)、[t10-collab](https://github.com/tactenai/t10-collab)。完整版另外包含若干目前仅以预构建镜像发布的服务，详见[英文说明](README.md#whats-open-source)。
 
 ## 更多
 
-完整的配置、语音、用户管理和故障排查说明见 [README.md](README.md)。问题和想法请到 [Discussions](https://github.com/xiant10/t10-quickstart/discussions)。
+完整的配置、语音、用户管理和故障排查说明见 [README.md](README.md)。问题和想法请到 [Discussions](https://github.com/tactenai/t10-quickstart/discussions)。

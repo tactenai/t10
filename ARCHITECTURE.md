@@ -29,7 +29,7 @@ A request enters at the top and goes down. Nothing below calls into a client, an
 | 3. Routing | `ai-gateway-agent` for text, `t10-livekit-agent` for calls | Which harness and replica a conversation lives on. Stateless: the session ID is the route |
 | 4. Harnesses | `agent-pi`, `agent-ti` | The conversation: prompts, tool choice, model rounds, the transcript |
 | 5. Gateways | `ai-gateway-llm` for models and speech, `ai-gateway-tools` for tools (optional) | Which provider and key serves a call, whether a tool call is allowed, what is recorded |
-| 6. Business modules | `t10-collab`, `t10-knowledge`, `t10-memory`, and your own modules from [t10-template](https://github.com/xiant10/t10-template) | Their records, record-level access and workflows |
+| 6. Business modules | `t10-collab`, `t10-knowledge`, `t10-memory`, and your own modules from [t10-template](https://github.com/tactenai/t10-template) | Their records, record-level access and workflows |
 | 7. Platform services | `auth-server`, `t10-agent-control`, `t10-automations` | Identity and grants; routes, tenant settings and policy; runs nobody typed |
 
 Two rules hold the layering together:
@@ -125,12 +125,12 @@ flowchart TB
 
 | Component | Source | Stack | Owns | Port here |
 | --- | --- | --- | --- | --- |
-| [`workbench`](https://github.com/xiant10/workbench) | Open | Go backend embedding a React app | Browser sessions only | `28083` |
-| [`auth-server`](https://github.com/xiant10/auth-server) | Open | Go, Postgres | Accounts, sign-in, tenants, org units, memberships, business roles, grants, the identity audit log | `28081` |
-| [`agent-pi`](https://github.com/xiant10/agent-pi) | Open | TypeScript on Node, SQLite | Sessions, transcripts, runs, tools, skills, sub-agents | `29800` |
-| [`agent-ti`](https://github.com/xiant10/agent-ti) | Open | Rust, SQLite or Postgres | The same as agent-pi, for several agents per process | `28130` |
-| [`t10-collab`](https://github.com/xiant10/t10-collab) | Open | Go, Postgres | Tasks, comments, files on tasks, work groups and their workflows, hand-offs, notifications | `28082` |
-| [`t10-livekit-agent`](https://github.com/xiant10/t10-livekit-agent) | Open | Go, LiveKit SDK | The live-call loop: voice detection, speech to text, the agent turn, text to speech, barge-in | (none) |
+| [`workbench`](https://github.com/tactenai/workbench) | Open | Go backend embedding a React app | Browser sessions only | `28083` |
+| [`auth-server`](https://github.com/tactenai/auth-server) | Open | Go, Postgres | Accounts, sign-in, tenants, org units, memberships, business roles, grants, the identity audit log | `28081` |
+| [`agent-pi`](https://github.com/tactenai/agent-pi) | Open | TypeScript on Node, SQLite | Sessions, transcripts, runs, tools, skills, sub-agents | `29800` |
+| [`agent-ti`](https://github.com/tactenai/agent-ti) | Open | Rust, SQLite or Postgres | The same as agent-pi, for several agents per process | `28130` |
+| [`t10-collab`](https://github.com/tactenai/t10-collab) | Open | Go, Postgres | Tasks, comments, files on tasks, work groups and their workflows, hand-offs, notifications | `28082` |
+| [`t10-livekit-agent`](https://github.com/tactenai/t10-livekit-agent) | Open | Go, LiveKit SDK | The live-call loop: voice detection, speech to text, the agent turn, text to speech, barge-in | (none) |
 | `ai-gateway` | Image | Go, Postgres for audit | Model aliases and fallback, provider and tenant keys, model-call audit and usage, voice messages; tool policy and audit as `ai-gateway-tools` | `27200` (llm), `27201` (agent) |
 | `t10-agent-control` | Image | Go, Postgres | Agents, pools and routes; each tenant's skills, agent customizations, teammates, connectors, model keys and policy | `28085` |
 | `t10-console` | Image | Go, server-rendered pages | Platform administration: fleet, tenants and users, model calls | `28020` |
@@ -141,7 +141,7 @@ flowchart TB
 | LiveKit server | [livekit/livekit](https://github.com/livekit/livekit) | Go | WebRTC rooms | `8890`–`8892` |
 | Postgres 17 | Upstream | | One database per service | Not published |
 
-Every Go service is built on [`t10-modkit`](https://github.com/xiant10/t10-modkit) (configuration, Postgres migrations, HTTP errors, telemetry, token verification) and answers `/healthz`, `/readyz` and `/docs/mcp`, which serves its own documentation to coding agents over MCP.
+Every Go service is built on [`t10-modkit`](https://github.com/tactenai/t10-modkit) (configuration, Postgres migrations, HTTP errors, telemetry, token verification) and answers `/healthz`, `/readyz` and `/docs/mcp`, which serves its own documentation to coding agents over MCP.
 
 ## Identity and tokens
 
@@ -205,7 +205,7 @@ Every module answers `GET /v1/module` (its manifest: ID, permissions, capabiliti
 - **`t10-knowledge`:** document upload, extraction, versions and ranked word search in Postgres, with no model or vector database needed. Optional AI search terms and semantic search can be turned on. Admins group documents into sets that agents must name when they search.
 - **`t10-memory`:** short records that last across conversations, in three scopes: a person's own, a team's and the company's. Only a person makes memory active: assistants draft and teammates suggest. Before each turn, agent-ti reads the relevant memory as one data section.
 
-[t10-template](https://github.com/xiant10/t10-template) starts a project with your own module (a CRM, say) on these images, with tools your agents can use under the same permissions.
+[t10-template](https://github.com/tactenai/t10-template) starts a project with your own module (a CRM, say) on these images, with tools your agents can use under the same permissions.
 
 ## Key flows
 
@@ -291,7 +291,7 @@ Nothing needs a message broker: a harness already fans events out to every open 
 
 ## Deployment
 
-Every stack is one config file that [t10-deploy](https://github.com/xiant10/t10-deploy) checks against its module catalog and renders: plain Compose for `target: compose`, or a Kustomize overlay for `target: kubernetes`.
+Every stack is one config file that [t10-deploy](https://github.com/tactenai/t10-deploy) checks against its module catalog and renders: plain Compose for `target: compose`, or a Kustomize overlay for `target: kubernetes`.
 
 - A config names the **modules** that are on (`core`, `gateway`, `control`, `ti`, `knowledge`, `memory`, `automations`, `voice`, `console`, `tools`, `sandbox`, `external-agents`), their settings, and a **release**.
 - A **release** pins every image by the commit it was built from. This repository's tags share the release's name.
@@ -307,8 +307,8 @@ Each image is built for amd64 and arm64 and published to GitHub Container Regist
 
 ## Further reading
 
-- [agent-pi's protocol](https://github.com/xiant10/agent-pi/blob/main/docs/api.md), shared by both harnesses
-- [auth-server's design](https://github.com/xiant10/auth-server/blob/main/docs/design.md) and [agent identity](https://github.com/xiant10/auth-server/blob/main/docs/agent-identity.md)
-- [t10-collab's design](https://github.com/xiant10/t10-collab/blob/main/docs/design.md)
-- [t10-deploy's modules](https://github.com/xiant10/t10-deploy/blob/main/docs/modules.md)
-- [t10-modkit's module design](https://github.com/xiant10/t10-modkit/blob/main/docs/module-design.md)
+- [agent-pi's protocol](https://github.com/tactenai/agent-pi/blob/main/docs/api.md), shared by both harnesses
+- [auth-server's design](https://github.com/tactenai/auth-server/blob/main/docs/design.md) and [agent identity](https://github.com/tactenai/auth-server/blob/main/docs/agent-identity.md)
+- [t10-collab's design](https://github.com/tactenai/t10-collab/blob/main/docs/design.md)
+- [t10-deploy's modules](https://github.com/tactenai/t10-deploy/blob/main/docs/modules.md)
+- [t10-modkit's module design](https://github.com/tactenai/t10-modkit/blob/main/docs/module-design.md)

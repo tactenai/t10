@@ -75,7 +75,7 @@ version=${T10_DEPLOY_VERSION:-$(tr -d ' \n' < "$here/.t10-deploy-version")}
 bin="${HOME}/.t10/bin/$version/t10-deploy"
 
 if [ ! -x "$bin" ]; then
-	base=${T10_DEPLOY_BASE_URL:-https://github.com/xiant10/t10-deploy/releases/download/$version}
+	base=${T10_DEPLOY_BASE_URL:-https://github.com/tactenai/t10-deploy/releases/download/$version}
 	echo "t10: fetching t10-deploy $version" >&2
 	installer=$(mktemp)
 	trap 'rm -f "$installer"' EXIT

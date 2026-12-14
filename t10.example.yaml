@@ -4,7 +4,7 @@
 #   ./t10 up       writes .t10/compose.yml and starts it
 #
 # Keys and other secrets never go in this file: write ${NAME} and set NAME in .env.
-# Every module and setting: https://github.com/xiant10/t10-deploy/blob/main/docs/modules.md
+# Every module and setting: https://github.com/tactenai/t10-deploy/blob/main/docs/modules.md
 name: my-t10
 target: compose
 release: v2026.12.14.2
