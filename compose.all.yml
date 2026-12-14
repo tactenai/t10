@@ -1,6 +1,6 @@
 # Written by t10-deploy from t10.all.yaml: don't edit it, edit that file and run
 #   ./t10 render t10.all.yaml --out . --file compose.all.yml
-# Target compose, mode local, release v2026.12.14.1.
+# Target compose, mode local, release v2026.12.14.2.
 # Modules: core, gateway, control, ti, knowledge, memory, automations, voice, console.
 name: t10-all
 services:
@@ -32,7 +32,7 @@ services:
       postgres:
         condition: service_healthy
   seed:
-    image: ghcr.io/xiant10/auth-server:sha-23dee64
+    image: ghcr.io/xiant10/auth-server:sha-100e843
     entrypoint:
       - /bin/sh
       - -c
@@ -66,7 +66,7 @@ services:
       databases:
         condition: service_completed_successfully
   auth-server:
-    image: ghcr.io/xiant10/auth-server:sha-23dee64
+    image: ghcr.io/xiant10/auth-server:sha-100e843
     restart: unless-stopped
     environment:
       AUTH_PERMISSIONS_DIR: /etc/t10-auth/permissions

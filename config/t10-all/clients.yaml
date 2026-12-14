@@ -50,4 +50,4 @@ runtimes:
   - name: t10-livekit-agent
     voice: true
     actions: ['agent:use', 'work:read', 'work:propose', 'work:act', 'work:apply', 'knowledge:read', 'memory:read', 'memory:propose', 'memory:act', 'memory:apply']
-    audiences: [agent-pi, agent-ti, t10-collab, t10-knowledge, t10-memory, ai-gateway-llm]
+    audiences: [ai-gateway, agent-pi, agent-ti, t10-collab, t10-knowledge, t10-memory, ai-gateway-llm]
