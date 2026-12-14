@@ -1,6 +1,6 @@
 # Written by t10-deploy from t10.all.yaml: don't edit it, edit that file and run
 #   ./t10 render t10.all.yaml --out . --file compose.all.yml
-# Target compose, mode local, release v2026.12.14.
+# Target compose, mode local, release v2026.12.14.1.
 # Modules: core, gateway, control, ti, knowledge, memory, automations, voice, console.
 name: t10-all
 services:
@@ -370,7 +370,7 @@ services:
       AUTH_ISSUER: http://localhost:28081
       AUTH_URL: http://auth-server:8081
       AUTH_CLIENT_SECRET: dev-only-t10-knowledge-service-secret-change-me
-      MODEL_GATEWAY_URL: http://ai-gateway-llm:18080
+      MODEL_GATEWAY_URL: http://ai-gateway-llm:18080/v1
       AGENT_CONTROL_URL: http://t10-agent-control:8085
     ports:
       - "127.0.0.1:28050:18050"
