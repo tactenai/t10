@@ -11,7 +11,7 @@ Each person signs in to their company's **tenant** and chats or talks with an ag
 
 ![A work group's workflow in t10: stages, who holds each, branches, and the open tasks on each stage](docs/images/work-group-workflow.png)
 
-This repository is the fastest way to see it ([中文说明](README.zh-CN.md)):
+This repository is the fastest way to see it ([中文说明](README.zh-CN.md), [architecture](ARCHITECTURE.md)):
 
 - **[Try the hosted demo](#try-the-hosted-demo)**: nothing to install. Sign in and use it.
 - **[Run it yourself](#run-it-yourself)**: the same platform on your machine with Docker Compose, in about five minutes.
@@ -221,6 +221,8 @@ Every setting is in t10-deploy's [docs/modules.md](https://github.com/xiant10/t1
 ---
 
 ## How it works
+
+[ARCHITECTURE.md](ARCHITECTURE.md) explains the whole platform: its layers, components, tokens, data and key flows. This is the light stack:
 
 ```mermaid
 flowchart LR
