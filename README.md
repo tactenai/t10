@@ -1,11 +1,35 @@
-# t10 Quickstart
+# t10: AI agents that work for your whole team
 
-t10 is a platform for running AI agents for a team. Each person signs in to a **tenant**, chats with an agent in a browser, and the agent does real work for them, such as creating tasks, searching knowledge and answering by voice, with exactly the permissions of the person who asked.
+**Self-hosted, multi-tenant AI agents that act with each person's own permissions, and whose work you can confirm or undo.**
 
-This repository is the fastest way to see it:
+[![Release](https://img.shields.io/github/v/tag/xiant10/t10-quickstart?label=release&sort=date)](https://github.com/xiant10/t10-quickstart/releases)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![Discussions](https://img.shields.io/github/discussions/xiant10/t10-quickstart)](https://github.com/xiant10/t10-quickstart/discussions)
+[![Hosted demo](https://img.shields.io/badge/demo-try%20it-brightgreen)](#try-the-hosted-demo)
+
+Each person signs in to their company's **tenant** and chats or talks with an agent in a browser. The agent does real work for them, such as creating and routing tasks, answering from the team's documents and joining a live call, with exactly the permissions of the person who asked.
+
+![A work group's workflow in t10: stages, who holds each, branches, and the open tasks on each stage](docs/images/work-group-workflow.png)
+
+This repository is the fastest way to see it ([中文说明](README.zh-CN.md)):
 
 - **[Try the hosted demo](#try-the-hosted-demo)**: nothing to install. Sign in and use it.
 - **[Run it yourself](#run-it-yourself)**: the same platform on your machine with Docker Compose, in about five minutes.
+
+### Why t10
+
+- **The agent can't do more than you can.** Every tool call runs on a short-lived token minted from a grant tied to your conversation, and the services behind the tools refuse anything else, including your own sign-in token. [How it works](#how-it-works).
+- **You stay in charge.** What the agent creates is listed under **Done for you** with **Undo** for 24 hours. Edits, comments and sends wait for your **Confirm**, unless you let it act without asking.
+- **Built for a team, not one user.** Tenants, members, roles, work groups with workflows, and agents that join the team as teammates and take work as tasks (full stack).
+- **Text and voice in one conversation.** Type, send a voice message, or start a live WebRTC call with barge-in; it's the same conversation (full stack).
+- **Open protocols.** Agents use tools over [MCP](https://modelcontextprotocol.io), talk to any OpenAI-compatible model or Anthropic's Messages API, and your own business apps plug in as MCP tools ([t10-template](https://github.com/xiant10/t10-template)).
+- **Runs anywhere Docker does.** Compose for a laptop, Kubernetes for a cluster, both rendered from one config file by [t10-deploy](https://github.com/xiant10/t10-deploy).
+
+### What's open source
+
+The [light stack](#run-it-yourself) is built entirely from open-source repositories under Apache 2.0: [workbench](https://github.com/xiant10/workbench), [auth-server](https://github.com/xiant10/auth-server), [agent-pi](https://github.com/xiant10/agent-pi) and [t10-collab](https://github.com/xiant10/t10-collab). So are [agent-ti](https://github.com/xiant10/agent-ti), [t10-livekit-agent](https://github.com/xiant10/t10-livekit-agent), [t10-deploy](https://github.com/xiant10/t10-deploy), [t10-modkit](https://github.com/xiant10/t10-modkit), [t10-template](https://github.com/xiant10/t10-template) and [t10-mac-client](https://github.com/xiant10/t10-mac-client).
+
+The [full stack](#run-everything) adds services that ship as prebuilt images only, for now: `ai-gateway`, `t10-agent-control`, `t10-automations`, `t10-console`, `t10-knowledge`, `t10-memory` and the `t10-agents` configuration. The operations add-on is a separate paid product.
 
 | | Hosted demo | Light stack (`compose.yml`) | Full stack (`compose.all.yml`) |
 | --- | --- | --- | --- |
@@ -60,9 +84,7 @@ A hosted demo of the whole platform is up at <https://t10-workbench.platform.tac
 
 ![The workbench's Administration page for a tenant admin, on its People tab: the members of the tenant, with their roles](docs/images/tenant-admin.png)
 
-**As a work group lead**: a work group's workflow. Each stage names who holds it and what they hand on, a stage can branch, and a stage can send work back. Every open task sits on the stage it's at.
-
-![A work group's Workflow and charter tab: Triage branches to Approve for refunds over $500 or straight to Refund, Approve can send changes back to Triage, and each stage shows its holder, what it hands on and its open tasks](docs/images/work-group-workflow.png)
+**As a work group lead**: a work group's workflow, the picture at the top of this page. Each stage names who holds it and what they hand on, a stage can branch, and a stage can send work back. Every open task sits on the stage it's at: here, Triage branches to Approve for refunds over $500 or straight to Refund, and Approve can send changes back to Triage.
 
 A task on that workflow shows the stage it's at and who holds it, what the last stage handed on, and buttons to pass it on or send it back.
 
