@@ -374,9 +374,11 @@ With OpenRouter, a reply started about 4 seconds after the caller stopped speaki
 
 A key set in the wrong place doesn't fail at start: the call connects, then the worker logs `401` for every utterance. Check with `docker compose -f compose.all.yml logs t10-livekit-agent`.
 
-### Language
+### Language and time zone
 
 To give everyone one language, set `T10_LANGUAGES=zh-Hans` in `.env` (comma-separate several, the default first). Unset, people choose English or Simplified Chinese on their account page, and every app follows it.
+
+The agents are told the date and time before each answer, so "due tomorrow" works. They use `Asia/Shanghai` unless you set your business's time zone, such as `T10_TIME_ZONE=America/New_York`, in `.env`.
 
 ---
 

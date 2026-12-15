@@ -1,6 +1,6 @@
 # Written by t10-deploy from t10.all.yaml: don't edit it, edit that file and run
 #   ./t10 render t10.all.yaml --out . --file compose.all.yml
-# Target compose, mode local, release v2026.12.14.5.
+# Target compose, mode local, release v2026.12.15.
 # Modules: core, gateway, control, ti, knowledge, memory, automations, voice, console.
 name: t10-all
 services:
@@ -147,6 +147,8 @@ services:
       LLM_API: ${LLM_API:-chat-completions}
       FAST_MODEL_ID: ${FAST_MODEL_ID:-fast}
       SMART_MODEL_ID: ${SMART_MODEL_ID:-smart}
+      # The date and time the agent is told before each answer.
+      BUSINESS_TIME_ZONE: ${T10_TIME_ZONE:-Asia/Shanghai}
       PORT: "9800"
       AGENT_INSTANCE_ID: quickstart-0
       # Routes, and a tenant's customization of the assistant.
@@ -312,7 +314,7 @@ services:
       t10-agent-control:
         condition: service_healthy
   t10-agents:
-    image: ghcr.io/tactenai/t10-agents:sha-0170422
+    image: ghcr.io/tactenai/t10-agents:sha-850cffb
     volumes:
       - agents-volume:/target
   agent-ti:
@@ -344,6 +346,9 @@ services:
       TOOLS_URL: ""
       # The gateway alias smart, as agent-pi uses for its main model.
       CHAT_MODEL_ID: ${SMART_MODEL_ID:-smart}
+      # The date and time Ti is told before each answer, and a call greeting's time of day.
+      BUSINESS_TIME_ZONE: ${T10_TIME_ZONE:-Asia/Shanghai}
+      GREETING_TIME_ZONE: ${T10_TIME_ZONE:-Asia/Shanghai}
       AGENT_INSTANCE_ID: agent-ti-0
       AGENT_CONTROL_URL: http://t10-agent-control:8085
     volumes:
