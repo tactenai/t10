@@ -1,29 +1,58 @@
-# t10: AI agents that work for your whole team
+# t10: AI agents your team can actually let loose
 
-**Self-hosted, multi-tenant AI agents that act with each person's own permissions, and whose work you can confirm or undo.**
+**Self-hosted AI agents that do real work in your team's tools, with each person's own permissions, and an Undo button.**
 
 [![Release](https://img.shields.io/github/v/tag/tactenai/t10-quickstart?label=release&sort=date)](https://github.com/tactenai/t10-quickstart/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Discussions](https://img.shields.io/github/discussions/tactenai/t10-quickstart)](https://github.com/tactenai/t10-quickstart/discussions)
 [![Hosted demo](https://img.shields.io/badge/demo-try%20it-brightgreen)](#try-the-hosted-demo)
 
-Each person signs in to their company's **tenant** and chats or talks with an agent in a browser. The agent does real work for them, such as creating and routing tasks, answering from the team's documents and joining a live call, with exactly the permissions of the person who asked.
+Getting an agent to answer questions is easy. Letting it *act* for a team is where most projects stall:
+
+- **Who is it acting as?** Give the agent a service account and it can read the CEO's tasks for an intern. Give it nothing and it's a chatbot.
+- **What did it just do?** The agent says "done", and nobody can see what changed, or take it back.
+- **Where does the data go?** A hosted assistant keeps your documents and conversations in its cloud, on the model it picked.
+- **It's one person's toy.** Real work moves between people, with roles, hand-offs and approvals. Most agent tools have one user.
+
+t10 is a platform built around those four problems. People sign in to their company's **tenant** and chat with an agent, by text or voice. The agent creates and routes tasks, answers from the team's documents, and takes work as a teammate, and it can't do anything the person asking couldn't.
 
 ![Asking the Ti Assistant for a task: it creates it in seconds, Home lists it under Done for you, and Undo takes it back](docs/images/t10-demo.gif)
 
-This repository is the fastest way to see it ([中文说明](README.zh-CN.md), [architecture](ARCHITECTURE.md)):
+**Try it now** ([中文说明](README.zh-CN.md), [architecture](ARCHITECTURE.md)):
 
-- **[Try the hosted demo](#try-the-hosted-demo)**: nothing to install. Sign in and use it.
-- **[Run it yourself](#run-it-yourself)**: the same platform on your machine with Docker Compose, in about five minutes.
+- **[Hosted demo](#try-the-hosted-demo)**, nothing to install: sign in as someone in sales, support or finance and give their assistant real work.
+- **[On your machine](#run-it-yourself)**, about five minutes with Docker and a model key (OpenAI-compatible or Claude):
 
-### Why t10
+  ```sh
+  git clone https://github.com/tactenai/t10-quickstart.git && cd t10-quickstart
+  cp .env.example .env    # put your model key in it
+  docker compose up -d --wait   # then open http://127.0.0.1:28083
+  ```
 
-- **The agent can't do more than you can.** Every tool call runs on a short-lived token minted from a grant tied to your conversation, and the services behind the tools refuse anything else, including your own sign-in token. [How it works](#how-it-works).
-- **You stay in charge.** What the agent creates is listed under **Done for you** with **Undo** for 24 hours. Edits, comments and sends wait for your **Confirm**, unless you let it act without asking.
-- **Built for a team, not one user.** Tenants, members, roles, work groups with workflows, and agents that join the team as teammates and take work as tasks (full stack).
-- **Text and voice in one conversation.** Type, send a voice message, or start a live WebRTC call with barge-in; it's the same conversation (full stack).
-- **Open protocols.** Agents use tools over [MCP](https://modelcontextprotocol.io), talk to any OpenAI-compatible model or Anthropic's Messages API, and your own business apps plug in as MCP tools ([t10-template](https://github.com/tactenai/t10-template)).
-- **Runs anywhere Docker does.** Compose for a laptop, Kubernetes for a cluster, both rendered from one config file by [t10-deploy](https://github.com/tactenai/t10-deploy).
+### How t10 solves them
+
+| The problem | What t10 does |
+| --- | --- |
+| The agent has too much access, or none | Every tool call runs on a short-lived token minted from a grant tied to *your* conversation. The services behind the tools refuse anything else, even your own sign-in token, so the agent can do no more than you can. [How it works](#how-it-works) |
+| You can't see or reverse what it did | What it creates is listed under **Done for you**, with **Undo** for 24 hours. Edits, comments and sends wait under **For you to confirm**. Every write is recorded with the grant that made it, and you can check it in the database yourself. |
+| Your data and model choice belong to a vendor | It runs on your machine or cluster, with any OpenAI-compatible model, including a local server, or Claude through Anthropic's Messages API. Every model call is audited, and each tenant can bring its own keys (full stack). |
+| Agents don't fit how a team works | Tenants, members and roles; work groups with workflows that branch and send work back; agents that join as **teammates** and take tasks like anyone else, and that say when a run stops or fails, so you can resume it (full stack). |
+| Connecting your own systems is a project of its own | Tools are [MCP](https://modelcontextprotocol.io) servers. [t10-template](https://github.com/tactenai/t10-template) starts your own business app, such as a CRM, and its tools get the same permission checks for free. |
+
+### What it looks like in a working day
+
+The [hosted demo](#try-the-hosted-demo) is seeded as a small company, **Acme**, with tasks, a work group and six company documents. Sign in as one of its people, pick the **Ti Assistant**, and paste their line:
+
+- **Bob, in sales**, asks *"What do I need to do today, and is anything blocking the Northwind proposal?"* The assistant finds the Globex follow-up due today, and reads the proposal's comments: any discount over 15% needs Alice's sign-off.
+- **Carol, in support**, asks *"A customer wants a refund for an order delivered 40 days ago. What can we offer?"* It answers from the refund policy in the company's knowledge, and names its source: store credit, not a refund, and shipping isn't refunded.
+- **Dave, in finance**, says *"Create a high-priority task for me: check whether the second Contoso charge settled."* The task exists at once, and **Home** lists it under **Done for you**, with **Undo**.
+- **Erin, in engineering**, says *"Add a comment to the export timeout bug: the query needs an index on account_id."* The comment waits for Erin to **Confirm** before anyone sees it.
+
+### Who it's for
+
+- **Teams that want agents doing work, not just chatting**, and need to show who did what.
+- **Self-hosters** who want their documents and model keys on their own hardware.
+- **Developers building agents for a company**, who'd otherwise write sign-in, tenants, permissions, audit, a web client and voice before the first useful tool call. t10 is that layer, and your app plugs in as MCP tools. The light stack is [all Apache 2.0](#whats-open-source).
 
 ### What's open source
 
@@ -50,7 +79,8 @@ The [full stack](#run-everything) adds services that ship as prebuilt images onl
 
 - **Add agents to the team.** An **agent teammate** has its own place in the organization. People send it work as tasks, and it answers on the task. If its run stops, fails or ends without acting, the task says so, and you can resume it.
 - **Answer from your own documents.** Upload them under **Knowledge** and ask the **Ti Assistant**. Word search needs no embedding model or vector database.
-- **Talk to it.** Send a voice message and watch the words appear as you speak, or start a live call.
+- **Talk to it.** Send a voice message and watch the words appear as you speak, or start a live call with barge-in. It's the same conversation as the typed one.
+- **Let it remember.** Each person's, team's and company's assistant keeps what it was told to remember.
 - **See and control model use.** Every model call is audited in the platform console, and a tenant can use its own model keys.
 
 **Make it yours:** [t10-template](https://github.com/tactenai/t10-template) starts a project that adds your own business app, such as a CRM, on these images, with tools your agents can use under the same permissions.
@@ -104,7 +134,7 @@ A task on that workflow shows the stage it's at and who holds it, what the last 
 
 - Docker with Compose 2.24.4 or later
 - Ports `28081`, `28082`, `28083` and `29800` free
-- An API key for an OpenAI-compatible model that supports tool calling. [Choose a model](#choose-a-model) lists providers.
+- An API key for a model that supports tool calling: any OpenAI-compatible provider, or Claude through Anthropic's Messages API. [Choose a model](#choose-a-model) lists providers.
 
 ### Start it
 
@@ -262,6 +292,16 @@ Any endpoint that serves OpenAI-style `/chat/completions`, with streaming and to
 | OpenRouter | `https://openrouter.ai/api/v1` | Yes, on the full stack with `openai/gpt-4o-mini`, tool calls included |
 | OpenAI | `https://api.openai.com/v1` | Yes, on both stacks with the defaults, `gpt-4o-mini` and `gpt-4o`, tool calls included |
 | A local server such as Ollama | `http://host.docker.internal:11434/v1` | No. Set `LLM_API_KEY` to any value |
+
+To use Claude on the light stack, through Anthropic or a service that speaks its Messages API, set:
+
+```sh
+LLM_API=anthropic-messages
+LLM_BASE_URL=https://api.anthropic.com/v1
+LLM_API_KEY=sk-ant-...
+FAST_MODEL_ID=claude-haiku-5-5
+SMART_MODEL_ID=claude-haiku-5-5
+```
 
 OpenRouter names models with a vendor prefix, so set both names with it:
 
