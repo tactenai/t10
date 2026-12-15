@@ -1,20 +1,19 @@
-# t10: AI agents your team can actually let loose
+# t10: the agent platform small teams can't build themselves
 
-**Self-hosted AI agents that do real work in your team's tools, with each person's own permissions, and an Undo button.**
+**Build your company's AI agents on a self-hosted platform that already has the hard parts: agent runtime, sign-in and per-person permissions, live calls, sandboxes, knowledge, memory and an audited model gateway.**
 
 [![Release](https://img.shields.io/github/v/tag/tactenai/t10-quickstart?label=release&sort=date)](https://github.com/tactenai/t10-quickstart/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Discussions](https://img.shields.io/github/discussions/tactenai/t10-quickstart)](https://github.com/tactenai/t10-quickstart/discussions)
 [![Hosted demo](https://img.shields.io/badge/demo-try%20it-brightgreen)](#try-the-hosted-demo)
 
-Getting an agent to answer questions is easy. Letting it *act* for a team is where most projects stall:
+A team of ten can get an agent to answer questions in an afternoon. Getting it to *act* for the whole team is a different project. Before the first useful tool call, someone has to build:
 
-- **Who is it acting as?** Give the agent a service account and it can read the CEO's tasks for an intern. Give it nothing and it's a chatbot.
-- **What did it just do?** The agent says "done", and nobody can see what changed, or take it back.
-- **Where does the data go?** A hosted assistant keeps your documents and conversations in its cloud, on the model it picked.
-- **It's one person's toy.** Real work moves between people, with roles, hand-offs and approvals. Most agent tools have one user.
+- **Identity:** who the agent is acting as, across tenants, members and roles, without a service account that sees everything.
+- **Control:** what it just did, a way to take it back, and a confirm step before it changes anything that matters.
+- **The rest of the product:** a web client, voice and live calls, a place to run code, document search, memory, and an audit of every model call and its cost.
 
-t10 is a platform built around those four problems. People sign in to their company's **tenant** and chat with an agent, by text or voice. The agent creates and routes tasks, answers from the team's documents, and takes work as a teammate, and it can't do anything the person asking couldn't.
+Large companies have platform teams for this. t10 is that platform, ready on day one, so your team writes only what makes its agents its own: instructions, tools and your business logic.
 
 ![Asking the Ti Assistant for a task: it creates it in seconds, Home lists it under Done for you, and Undo takes it back](docs/images/t10-demo.gif)
 
@@ -31,17 +30,27 @@ t10 is a platform built around those four problems. People sign in to their comp
   docker compose up -d --wait   # then open http://127.0.0.1:28083
   ```
 
-### How t10 solves them
+- **[Build your first agent](docs/build-your-agent.md)**: shape one in Workbench with no code, connect MCP servers you already run, or scaffold your own module with its data, tools and agent in about 10 minutes.
 
-| The problem | What t10 does |
-| --- | --- |
-| The agent has too much access, or none | Every tool call runs on a short-lived token minted from a grant tied to *your* conversation. The services behind the tools refuse anything else, even your own sign-in token, so the agent can do no more than you can. [How it works](#how-it-works) |
-| You can't see or reverse what it did | What it creates is listed under **Done for you**, with **Undo** for 24 hours. Edits, comments and sends wait under **For you to confirm**. Every write is recorded with the grant that made it, and you can check it in the database yourself. |
-| Your data and model choice belong to a vendor | It runs on your machine or cluster, with any OpenAI-compatible model, including a local server, or Claude through Anthropic's Messages API. Every model call is audited, and each tenant can bring its own keys (full stack). |
-| Agents don't fit how a team works | Tenants, members and roles; work groups with workflows that branch and send work back; agents that join as **teammates** and take tasks like anyone else, and that say when a run stops or fails, so you can resume it (full stack). |
-| Connecting your own systems is a project of its own | Tools are [MCP](https://modelcontextprotocol.io) servers. [t10-template](https://github.com/tactenai/t10-template) starts your own business app, such as a CRM, and its tools get the same permission checks for free. |
+### What's built in
 
-### What it looks like in a working day
+| You'd otherwise build | t10 gives you | Source |
+| --- | --- | --- |
+| Agent runtime | Two harnesses, `agent-ti` and `agent-pi`: the agent loop, tool calls, conversations and retries | Open |
+| Sign-in and permissions | Tenants, members, roles and partner sign-in. Every tool call runs on a short-lived token minted from a grant tied to the person's conversation, and the services refuse anything else, so the agent can do no more than that person can. [How it works](#how-it-works) | Open |
+| Safe actions | What the agent creates is listed under **Done for you**, with **Undo** for 24 hours. Edits, comments and sends wait under **For you to confirm**. Every write records the grant that made it | Open |
+| A web client | Workbench: chat with pictures, tasks, work groups with workflows, administration | Open |
+| Voice and live calls | Voice messages with live text, and WebRTC calls with barge-in, in the same conversation | Open call worker; voice messages through the gateway image |
+| Agents as teammates | Agents with a place in the org that take work as tasks, and say when a run stops or fails | Image |
+| Sandboxes | A workspace per conversation where the agent writes files and runs code in a container | Image |
+| Knowledge and memory | Document upload and search with no vector database needed; what each person's, team's and company's assistant remembers | Image |
+| Model gateway | Any OpenAI-compatible model or Claude, aliases, provider fallback, quotas, a tenant's own keys, and an audit of every call | Image |
+| Your own systems | Tools are [MCP](https://modelcontextprotocol.io) servers; [t10-template](https://github.com/tactenai/t10-template) scaffolds your own module with its data, tools, agent and web app, under the same permission checks | Open |
+| Deploying it | Docker Compose on a laptop, Kubernetes on a cluster, both from one config file with [t10-deploy](https://github.com/tactenai/t10-deploy) | Open |
+
+*Open* is Apache 2.0 source; *Image* ships as a prebuilt image for now. [What's open source](#whats-open-source) lists the repositories.
+
+### See it working
 
 The [hosted demo](#try-the-hosted-demo) is seeded as a small company, **Acme**, with tasks, a work group and six company documents. Sign in as one of its people, pick the **Ti Assistant**, and paste their line:
 
@@ -50,11 +59,9 @@ The [hosted demo](#try-the-hosted-demo) is seeded as a small company, **Acme**, 
 - **Dave, in finance**, says *"Create a high-priority task for me: check whether the second Contoso charge settled."* The task exists at once, and **Home** lists it under **Done for you**, with **Undo**.
 - **Erin, in engineering**, says *"Add a comment to the export timeout bug: the query needs an index on account_id."* The comment waits for Erin to **Confirm** before anyone sees it.
 
-### Who it's for
+### Coming next
 
-- **Teams that want agents doing work, not just chatting**, and need to show who did what.
-- **Self-hosters** who want their documents and model keys on their own hardware.
-- **Developers building agents for a company**, who'd otherwise write sign-in, tenants, permissions, audit, a web client and voice before the first useful tool call. t10 is that layer, and your app plugs in as MCP tools. The light stack is [all Apache 2.0](#whats-open-source).
+**Models tuned on your team's work.** Every action an agent takes on t10 is confirmed or undone by a person, and every model call is audited: a record of what your team accepted and what it didn't. We're building fine-tuning on it, so a smaller model can learn your team's routine work and run it cheaper, on your own hardware. [Tell us what you'd want from it](https://github.com/tactenai/t10-quickstart/discussions).
 
 ### What's open source
 
@@ -85,7 +92,7 @@ The [full stack](#run-everything) adds services that ship as prebuilt images onl
 - **Let it remember.** Each person's, team's and company's assistant keeps what it was told to remember.
 - **See and control model use.** Every model call is audited in the platform console, and a tenant can use its own model keys.
 
-**Make it yours:** [t10-template](https://github.com/tactenai/t10-template) starts a project that adds your own business app, such as a CRM, on these images, with tools your agents can use under the same permissions.
+**Make it yours:** [Build your first agent](docs/build-your-agent.md) goes from customizing an agent in Workbench to your own module from [t10-template](https://github.com/tactenai/t10-template), such as a CRM, with tools your agents use under the same permissions.
 
 **Paid add-on: operations and an SRE agent.** For platform administrators: health checks, playbooks and an SRE agent in the console that investigates problems such as a failed conversation or stalled agent work. Its tools only read, and coding agents such as Claude Code can use them over MCP. It isn't part of this repository.
 
