@@ -1,6 +1,6 @@
 # Written by t10-deploy from t10.light.yaml: don't edit it, edit that file and run
 #   ./t10 render t10.light.yaml --out .
-# Target compose, mode local, release v2026.12.14.5.
+# Target compose, mode local, release v2026.12.15.
 # Modules: core.
 name: t10-quickstart
 services:
@@ -129,6 +129,8 @@ services:
       LLM_API: ${LLM_API:-chat-completions}
       FAST_MODEL_ID: ${FAST_MODEL_ID:-gpt-4o-mini}
       SMART_MODEL_ID: ${SMART_MODEL_ID:-gpt-4o}
+      # The date and time the agent is told before each answer.
+      BUSINESS_TIME_ZONE: ${T10_TIME_ZONE:-Asia/Shanghai}
       PORT: "9800"
       AGENT_INSTANCE_ID: quickstart-0
     volumes:
