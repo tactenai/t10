@@ -9,7 +9,7 @@
 
 Each person signs in to their company's **tenant** and chats or talks with an agent in a browser. The agent does real work for them, such as creating and routing tasks, answering from the team's documents and joining a live call, with exactly the permissions of the person who asked.
 
-![A work group's workflow in t10: stages, who holds each, branches, and the open tasks on each stage](docs/images/work-group-workflow.png)
+![Asking the Ti Assistant for a task: it creates it in seconds, Home lists it under Done for you, and Undo takes it back](docs/images/t10-demo.gif)
 
 This repository is the fastest way to see it ([中文说明](README.zh-CN.md), [architecture](ARCHITECTURE.md)):
 
@@ -84,7 +84,9 @@ A hosted demo of the whole platform is up at <https://t10-workbench.platform.tac
 
 ![The workbench's Administration page for a tenant admin, on its People tab: the members of the tenant, with their roles](docs/images/tenant-admin.png)
 
-**As a work group lead**: a work group's workflow, the picture at the top of this page. Each stage names who holds it and what they hand on, a stage can branch, and a stage can send work back. Every open task sits on the stage it's at: here, Triage branches to Approve for refunds over $500 or straight to Refund, and Approve can send changes back to Triage.
+**As a work group lead**: a work group's workflow. Each stage names who holds it and what they hand on, a stage can branch, and a stage can send work back. Every open task sits on the stage it's at.
+
+![A work group's Workflow and charter tab: Triage branches to Approve for refunds over $500 or straight to Refund, Approve can send changes back to Triage, and each stage shows its holder, what it hands on and its open tasks](docs/images/work-group-workflow.png)
 
 A task on that workflow shows the stage it's at and who holds it, what the last stage handed on, and buttons to pass it on or send it back.
 
