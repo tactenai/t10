@@ -46,7 +46,7 @@ Then add the server under **Administration** → **Agents** → the agent's **Co
 
 When the agent needs data and actions that don't exist anywhere yet, such as a CRM, a booking system or your own workflow, build them as a **module**: a service with its own database, the tools your agents call, its own agent and, if you want, a web app. [t10-template](https://github.com/tactenai/t10-template) wires it into the platform (accounts, permissions, grants, OAuth clients, database, routes and secrets), so a module holds only your own logic.
 
-You need Docker with Compose 2.24 or later and buildx, and Python 3. It runs beside the quickstart, on ports 38xxx.
+You need Docker with Compose 2.24 or later and buildx, and Python 3. It runs the same platform images as the quickstart, beside it, on ports 38xxx.
 
 ```sh
 git clone -o template https://github.com/tactenai/t10-template.git myproject
@@ -61,7 +61,7 @@ make smoke                   # end to end: your agent answers, its tool call rea
 
 On a machine that already had the images, these took about 8 minutes in all: 2 for the first `make up`, 4 for the module's first test run (it builds the module's image), 2 for the second `make up`, and half a minute for `make smoke`. The first `make up` on a new machine also downloads the platform's images.
 
-Until you add a model key, every command uses a scripted model, so `make smoke` passes with no key. For a real model, paste an OpenAI-compatible key as `LLM_API_KEY` in `site/secrets/local.env`. It uses Alibaba Cloud DashScope's `qwen-flash` unless you set `OPENAI_BASE_URL`, `SMART_MODEL_NAME` and `FAST_MODEL_NAME` in `site/config/ai-gateway-llm.env`. Run `make up` again after either change.
+Until you add a model key, every command uses a scripted model, so `make smoke` passes with no key. For a real model, paste an OpenAI-compatible key as `LLM_API_KEY` in `site/secrets/local.env`; it uses Alibaba Cloud DashScope's `qwen-flash` unless you set `OPENAI_BASE_URL`, `SMART_MODEL_NAME` and `FAST_MODEL_NAME` in `site/config/ai-gateway-llm.env`. For Claude, paste `ANTHROPIC_API_KEY` instead and set `SMART_PROVIDER=anthropic` and `FAST_PROVIDER=anthropic` with Claude model names there ([the template's `new-project.md`](https://github.com/tactenai/t10-template/blob/main/platform/docs/new-project.md)). Run `make up` again after either change.
 
 Open Workbench at <http://127.0.0.1:38083> and sign in as `admin@acme.example`, with `AUTH_ADMIN_PASSWORD` from `site/secrets/local.env`. Pick the **Crm** agent and ask it to *write a note titled "Globex renewal" saying they want five more seats*. It calls your module's tool, and the note waits for you to confirm it, the same as with the platform's own agents.
 
