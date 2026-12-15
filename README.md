@@ -18,6 +18,8 @@ t10 is a platform built around those four problems. People sign in to their comp
 
 ![Asking the Ti Assistant for a task: it creates it in seconds, Home lists it under Done for you, and Undo takes it back](docs/images/t10-demo.gif)
 
+<sub>Paused? GitHub pauses animations when your system's Reduce Motion setting is on. Press play on the image.</sub>
+
 **Try it now** ([中文说明](README.zh-CN.md), [architecture](ARCHITECTURE.md)):
 
 - **[Hosted demo](#try-the-hosted-demo)**, nothing to install: sign in as someone in sales, support or finance and give their assistant real work.
