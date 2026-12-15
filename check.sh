@@ -13,7 +13,10 @@ cd "$(dirname "$0")"
 export QUICKSTART_DIR=$PWD
 
 config="${1:-}"
-export LLM_BASE_URL=http://fake-model:8080 LLM_API_KEY=unused
+# The scripted model speaks Chat Completions; whatever .env picks (Claude's Messages API, a
+# vendor provider for the gateway's aliases) doesn't apply to this copy.
+export LLM_BASE_URL=http://fake-model:8080 LLM_API_KEY=unused LLM_API=chat-completions
+export SMART_PROVIDER= FAST_PROVIDER= VENDOR_ANTHROPIC_BASE_URL= VENDOR_ANTHROPIC_API_KEY=
 if [ -z "$config" ]; then
 	# Light names the provider's models itself; through the gateway, the aliases stay.
 	export FAST_MODEL_ID=scripted SMART_MODEL_ID=scripted

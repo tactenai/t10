@@ -1,6 +1,6 @@
 # Written by t10-deploy from t10.all.yaml: don't edit it, edit that file and run
 #   ./t10 render t10.all.yaml --out . --file compose.all.yml
-# Target compose, mode local, release v2026.12.14.4.
+# Target compose, mode local, release v2026.12.14.5.
 # Modules: core, gateway, control, ti, knowledge, memory, automations, voice, console.
 name: t10-all
 services:
@@ -197,7 +197,7 @@ services:
       t10-collab:
         condition: service_healthy
   ai-gateway-llm:
-    image: ghcr.io/tactenai/ai-gateway:sha-f5539b9
+    image: ghcr.io/tactenai/ai-gateway:sha-c62bb7a
     restart: unless-stopped
     # The image's own config.llm.yaml. Audit, the debug capture and control's last
     # feed are relative to the working directory, on the gateway-data volume.
@@ -242,7 +242,7 @@ services:
       t10-agent-control:
         condition: service_healthy
   ai-gateway-agent:
-    image: ghcr.io/tactenai/ai-gateway:sha-f5539b9
+    image: ghcr.io/tactenai/ai-gateway:sha-c62bb7a
     restart: unless-stopped
     command: ["-config", "/app/config.agent.yaml"]
     environment:
@@ -316,7 +316,7 @@ services:
     volumes:
       - agents-volume:/target
   agent-ti:
-    image: ghcr.io/tactenai/agent-ti:sha-dbb3eec
+    image: ghcr.io/tactenai/agent-ti:sha-29d5359
     restart: unless-stopped
     environment:
       DEFAULT_AGENT: ti
