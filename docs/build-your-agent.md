@@ -76,4 +76,4 @@ The template's [`platform/docs/module.md`](https://github.com/tactenai/t10-templ
 
 ## Coming next: models tuned on your team's work
 
-Every action an agent takes on t10 is either confirmed or undone by a person, and every model call is audited. That is a record of what your team accepted and what it didn't. We're building fine-tuning on it: a tenant opts in, and a smaller model learns your team's routine work, so it can run cheaper, and on your own hardware. It isn't in a release yet; [Discussions](https://github.com/tactenai/t10-quickstart/discussions) is the place to tell us what you'd want from it.
+Every action an agent takes on t10 is either confirmed or undone by a person, and every model call is audited. That is a record of what your team accepted and what it didn't. We're building fine-tuning on it: a tenant opts in, and a smaller model learns your team's routine work, so it can run cheaper, and on your own hardware. It isn't in a release yet; [Discussions](https://github.com/tactenai/t10/discussions) is the place to tell us what you'd want from it.

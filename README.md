@@ -2,9 +2,9 @@
 
 **Build your company's AI agents on a self-hosted platform that already has the hard parts: agent runtime, sign-in and per-person permissions, live calls, sandboxes, knowledge, memory and an audited model gateway.**
 
-[![Release](https://img.shields.io/github/v/tag/tactenai/t10-quickstart?label=release&sort=date)](https://github.com/tactenai/t10-quickstart/releases)
+[![Release](https://img.shields.io/github/v/tag/tactenai/t10?label=release&sort=date)](https://github.com/tactenai/t10/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-[![Discussions](https://img.shields.io/github/discussions/tactenai/t10-quickstart)](https://github.com/tactenai/t10-quickstart/discussions)
+[![Discussions](https://img.shields.io/github/discussions/tactenai/t10)](https://github.com/tactenai/t10/discussions)
 [![Hosted demo](https://img.shields.io/badge/demo-try%20it-brightgreen)](#try-the-hosted-demo)
 
 A team of ten can get an agent to answer questions in an afternoon. Getting it to *act* for the whole team is a different project. Before the first useful tool call, someone has to build:
@@ -25,7 +25,7 @@ Large companies have platform teams for this. t10 is that platform, ready on day
 - **[On your machine](#run-it-yourself)**, about five minutes with Docker and a model key (OpenAI-compatible or Claude):
 
   ```sh
-  git clone https://github.com/tactenai/t10-quickstart.git && cd t10-quickstart
+  git clone https://github.com/tactenai/t10.git && cd t10
   cp .env.example .env    # put your model key in it
   docker compose up -d --wait   # then open http://127.0.0.1:28083
   ```
@@ -61,7 +61,7 @@ The [hosted demo](#try-the-hosted-demo) is seeded as a small company, **Acme**, 
 
 ### Coming next
 
-**Models tuned on your team's work.** Every action an agent takes on t10 is confirmed or undone by a person, and every model call is audited: a record of what your team accepted and what it didn't. We're building fine-tuning on it, so a smaller model can learn your team's routine work and run it cheaper, on your own hardware. [Tell us what you'd want from it](https://github.com/tactenai/t10-quickstart/discussions).
+**Models tuned on your team's work.** Every action an agent takes on t10 is confirmed or undone by a person, and every model call is audited: a record of what your team accepted and what it didn't. We're building fine-tuning on it, so a smaller model can learn your team's routine work and run it cheaper, on your own hardware. [Tell us what you'd want from it](https://github.com/tactenai/t10/discussions).
 
 ### What's open source
 
@@ -148,8 +148,8 @@ A task on that workflow shows the stage it's at and who holds it, what the last 
 ### Start it
 
 ```sh
-git clone https://github.com/tactenai/t10-quickstart.git
-cd t10-quickstart
+git clone https://github.com/tactenai/t10.git
+cd t10
 cp .env.example .env
 ```
 
@@ -159,7 +159,7 @@ Set your model provider credentials in `.env`, then start the stack:
 docker compose up -d --wait
 ```
 
-Docker Compose loads `compose.yml`, which pulls pre-built multi-architecture images from GitHub Container Registry (`ghcr.io`) and seeds the default admin account. Each image is pinned by the commit it was built from, and each [release tag](https://github.com/tactenai/t10-quickstart/tags) marks a set that was checked together.
+Docker Compose loads `compose.yml`, which pulls pre-built multi-architecture images from GitHub Container Registry (`ghcr.io`) and seeds the default admin account. Each image is pinned by the commit it was built from, and each [release tag](https://github.com/tactenai/t10/tags) marks a set that was checked together.
 
 The one-shot `seed` service exits after creating the sample tenant and administrator, which is expected.
 
