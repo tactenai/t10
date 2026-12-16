@@ -43,15 +43,15 @@
 
 ## 即将推出
 
-**用你团队的工作微调模型。** 智能体在 t10 上的每个动作都被人确认或撤销，每次模型调用都有审计，这就是一份团队接受了什么、没接受什么的记录。我们正在基于它做微调，让更小的模型学会团队的日常工作，更便宜地跑在你自己的硬件上。欢迎到 [Discussions](https://github.com/tactenai/t10-quickstart/discussions) 告诉我们你的需求。
+**用你团队的工作微调模型。** 智能体在 t10 上的每个动作都被人确认或撤销，每次模型调用都有审计，这就是一份团队接受了什么、没接受什么的记录。我们正在基于它做微调，让更小的模型学会团队的日常工作，更便宜地跑在你自己的硬件上。欢迎到 [Discussions](https://github.com/tactenai/t10/discussions) 告诉我们你的需求。
 
 ## 五分钟上手
 
 需要 Docker（Compose 2.24.4 及以上），以及一个支持工具调用的模型 API Key：任何 OpenAI 兼容服务，或通过 Anthropic Messages API 使用 Claude。
 
 ```sh
-git clone https://github.com/tactenai/t10-quickstart.git
-cd t10-quickstart
+git clone https://github.com/tactenai/t10.git
+cd t10
 cp .env.example .env      # 在 .env 中填入模型服务商的凭据
 docker compose up -d --wait
 ```
@@ -64,4 +64,4 @@ docker compose up -d --wait
 
 ## 更多
 
-完整的配置、语音、用户管理和故障排查说明见 [README.md](README.md)。问题和想法请到 [Discussions](https://github.com/tactenai/t10-quickstart/discussions)。
+完整的配置、语音、用户管理和故障排查说明见 [README.md](README.md)。问题和想法请到 [Discussions](https://github.com/tactenai/t10/discussions)。
