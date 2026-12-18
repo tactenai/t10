@@ -1,6 +1,6 @@
 # Written by t10-deploy from t10.all.yaml: don't edit it, edit that file and run
 #   ./t10 render t10.all.yaml --out . --file compose.all.yml
-# Target compose, mode local, release v2026.12.17.
+# Target compose, mode local, release v2026.12.17.1.
 # Modules: core, gateway, control, ti, knowledge, memory, automations, voice, console.
 name: t10-all
 services:
@@ -100,7 +100,7 @@ services:
       seed:
         condition: service_completed_successfully
   t10-collab:
-    image: ghcr.io/tactenai/t10-collab:sha-fc4a807
+    image: ghcr.io/tactenai/t10-collab:sha-8079949
     restart: unless-stopped
     environment:
       DATABASE_URL: postgres://t10:quickstart-dev-password@postgres:5432/collab?sslmode=disable
@@ -170,7 +170,7 @@ services:
       ai-gateway-llm:
         condition: service_healthy
   workbench:
-    image: ghcr.io/tactenai/workbench:sha-2d60356
+    image: ghcr.io/tactenai/workbench:sha-463bcf5
     restart: unless-stopped
     environment:
       DATABASE_URL: postgres://t10:quickstart-dev-password@postgres:5432/workbench?sslmode=disable
@@ -269,7 +269,7 @@ services:
       agent-routes:
         condition: service_completed_successfully
   t10-agent-control:
-    image: ghcr.io/tactenai/t10-agent-control:sha-c9bfea7
+    image: ghcr.io/tactenai/t10-agent-control:sha-373f292
     restart: unless-stopped
     environment:
       AGENT_CONTROL_LISTEN_ADDR: :8085
@@ -292,7 +292,7 @@ services:
       auth-server:
         condition: service_healthy
   agent-routes:
-    image: ghcr.io/tactenai/t10-agent-control:sha-c9bfea7
+    image: ghcr.io/tactenai/t10-agent-control:sha-373f292
     entrypoint:
       - /bin/sh
       - -c
@@ -411,7 +411,7 @@ services:
       t10-collab:
         condition: service_healthy
   t10-automations:
-    image: ghcr.io/tactenai/t10-automations:sha-9f74ca0
+    image: ghcr.io/tactenai/t10-automations:sha-ecbb326
     restart: unless-stopped
     environment:
       AUTOMATIONS_LISTEN_ADDR: :18030
