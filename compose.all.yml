@@ -1,6 +1,6 @@
 # Written by t10-deploy from t10.all.yaml: don't edit it, edit that file and run
 #   ./t10 render t10.all.yaml --out . --file compose.all.yml
-# Target compose, mode local, release v2026.12.18.
+# Target compose, mode local, release v2026.12.18.1.
 # Modules: core, gateway, control, ti, knowledge, memory, automations, voice, console.
 name: t10-all
 services:
@@ -100,13 +100,15 @@ services:
       seed:
         condition: service_completed_successfully
   t10-collab:
-    image: ghcr.io/tactenai/t10-collab:sha-7459647
+    image: ghcr.io/tactenai/t10-collab:sha-884f8ec
     restart: unless-stopped
     environment:
       DATABASE_URL: postgres://t10:quickstart-dev-password@postgres:5432/collab?sslmode=disable
       AUTH_ISSUER: http://localhost:28081
       AUTH_URL: http://auth-server:8081
       AUTH_CLIENT_SECRET: dev-only-t10-collab-service-secret-change-me
+      # The key each code host hook's secret is derived from.
+      CODE_HOOK_KEY: dev-only-t10-collab-code-hooks-key-change-me
       GROUP_READERS: t10-memory
       AUTOMATIONS_URL: http://t10-automations:18030
     ports:
@@ -170,7 +172,7 @@ services:
       ai-gateway-llm:
         condition: service_healthy
   workbench:
-    image: ghcr.io/tactenai/workbench:sha-231eadb
+    image: ghcr.io/tactenai/workbench:sha-201b5aa
     restart: unless-stopped
     environment:
       DATABASE_URL: postgres://t10:quickstart-dev-password@postgres:5432/workbench?sslmode=disable
@@ -269,7 +271,7 @@ services:
       agent-routes:
         condition: service_completed_successfully
   t10-agent-control:
-    image: ghcr.io/tactenai/t10-agent-control:sha-2de10e6
+    image: ghcr.io/tactenai/t10-agent-control:sha-fac833d
     restart: unless-stopped
     environment:
       AGENT_CONTROL_LISTEN_ADDR: :8085
@@ -292,7 +294,7 @@ services:
       auth-server:
         condition: service_healthy
   agent-routes:
-    image: ghcr.io/tactenai/t10-agent-control:sha-2de10e6
+    image: ghcr.io/tactenai/t10-agent-control:sha-fac833d
     entrypoint:
       - /bin/sh
       - -c
