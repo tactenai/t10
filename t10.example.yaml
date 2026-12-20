@@ -61,6 +61,8 @@ modules:
   # sandbox:
   #   acknowledge: docker-socket
   #   network: "off"           # allowlist or public lets a tenant admin turn internet on per agent
+  #   tenant_browsers: "5"     # workspaces per organization with the web browser open (网页浏览); each a few hundred MiB more
+  #   browser_memory_bytes: "2147483648"   # a browsing workspace's memory limit
 
   # Tool calls through ai-gateway-tools: tenant connectors, tool policy, the tool audit.
   tools: off

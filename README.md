@@ -253,7 +253,7 @@ A module that needs another turns it on, and `plan` says why: `ti` brings `gatew
 | `automations` | `t10-automations`: work that runs on a schedule or an event, and what wakes agent teammates |
 | `voice` | LiveKit and a voice worker: live calls. The **Call** button doesn't work without it |
 | `console` | `t10-console`: the platform console |
-| `sandbox` | `t10-sandbox`: a workspace for each conversation with Ti, where it writes files and runs code in a sandbox container. It drives your machine's Docker through its socket, which is root on that machine, so it needs `acknowledge: docker-socket`; run it only on your own machine. Internet access from workspaces is off unless `network: allowlist` or `public`. Sandboxes aren't Compose's own containers, so `down` leaves running ones: `docker rm -f $(docker ps -q --filter label=t10.sandbox/managed=true)` |
+| `sandbox` | `t10-sandbox`: a workspace for each conversation with Ti, where it writes files and runs code in a sandbox container. It drives your machine's Docker through its socket, which is root on that machine, so it needs `acknowledge: docker-socket`; run it only on your own machine. Internet access from workspaces is off unless `network: allowlist` or `public`. With internet on, a tenant admin can also turn on 网页浏览 (web browsing) per agent: the workspace then runs a headless browser, a few hundred MiB more each (2 GiB limit), at most `tenant_browsers` (5) at once per organization. Sandboxes aren't Compose's own containers, so `down` leaves running ones: `docker rm -f $(docker ps -q --filter label=t10.sandbox/managed=true)` |
 | `tools` | `ai-gateway-tools`: tenant connectors, tool policy and the tool audit |
 | `external-agents` | Coding agents outside t10 as teammates that take tasks |
 
