@@ -1,6 +1,6 @@
 # Written by t10-deploy from t10.all.yaml: don't edit it, edit that file and run
 #   ./t10 render t10.all.yaml --out . --file compose.all.yml
-# Target compose, mode local, release v2026.12.21.5.
+# Target compose, mode local, release v2026.12.23.
 # Modules: core, gateway, control, ti, knowledge, memory, automations, voice, console.
 name: t10-all
 services:
@@ -32,7 +32,7 @@ services:
       postgres:
         condition: service_healthy
   seed:
-    image: ghcr.io/tactenai/auth-server:sha-f8cb535
+    image: ghcr.io/tactenai/auth-server:sha-f13f9df
     entrypoint:
       - /bin/sh
       - -c
@@ -66,7 +66,7 @@ services:
       databases:
         condition: service_completed_successfully
   auth-server:
-    image: ghcr.io/tactenai/auth-server:sha-f8cb535
+    image: ghcr.io/tactenai/auth-server:sha-f13f9df
     restart: unless-stopped
     environment:
       AUTH_PERMISSIONS_DIR: /etc/t10-auth/permissions
@@ -100,7 +100,7 @@ services:
       seed:
         condition: service_completed_successfully
   t10-collab:
-    image: ghcr.io/tactenai/t10-collab:sha-ddc5418
+    image: ghcr.io/tactenai/t10-collab:sha-ea3b35e
     restart: unless-stopped
     environment:
       DATABASE_URL: postgres://t10:quickstart-dev-password@postgres:5432/collab?sslmode=disable
@@ -172,7 +172,7 @@ services:
       ai-gateway-llm:
         condition: service_healthy
   workbench:
-    image: ghcr.io/tactenai/workbench:sha-056636a
+    image: ghcr.io/tactenai/workbench:sha-2421afc
     restart: unless-stopped
     environment:
       DATABASE_URL: postgres://t10:quickstart-dev-password@postgres:5432/workbench?sslmode=disable
@@ -271,7 +271,7 @@ services:
       agent-routes:
         condition: service_completed_successfully
   t10-agent-control:
-    image: ghcr.io/tactenai/t10-agent-control:sha-d93cfe5
+    image: ghcr.io/tactenai/t10-agent-control:sha-efa0520
     restart: unless-stopped
     environment:
       AGENT_CONTROL_LISTEN_ADDR: :8085
@@ -294,7 +294,7 @@ services:
       auth-server:
         condition: service_healthy
   agent-routes:
-    image: ghcr.io/tactenai/t10-agent-control:sha-d93cfe5
+    image: ghcr.io/tactenai/t10-agent-control:sha-efa0520
     entrypoint:
       - /bin/sh
       - -c
@@ -369,7 +369,7 @@ services:
       ai-gateway-llm:
         condition: service_healthy
   t10-knowledge:
-    image: ghcr.io/tactenai/t10-knowledge:sha-3f46b73
+    image: ghcr.io/tactenai/t10-knowledge:sha-a9d4583
     restart: unless-stopped
     environment:
       KNOWLEDGE_LISTEN_ADDR: :18050
@@ -392,7 +392,7 @@ services:
       t10-agent-control:
         condition: service_healthy
   t10-memory:
-    image: ghcr.io/tactenai/t10-memory:sha-fcf103d
+    image: ghcr.io/tactenai/t10-memory:sha-999be1a
     restart: unless-stopped
     environment:
       MEMORY_LISTEN_ADDR: :18250
@@ -413,7 +413,7 @@ services:
       t10-collab:
         condition: service_healthy
   t10-automations:
-    image: ghcr.io/tactenai/t10-automations:sha-08782ca
+    image: ghcr.io/tactenai/t10-automations:sha-9affc7b
     restart: unless-stopped
     environment:
       AUTOMATIONS_LISTEN_ADDR: :18030
@@ -489,7 +489,7 @@ services:
       ai-gateway-llm:
         condition: service_healthy
   t10-console:
-    image: ghcr.io/tactenai/t10-console:sha-5135320
+    image: ghcr.io/tactenai/t10-console:sha-9931c93
     restart: unless-stopped
     environment:
       CONSOLE_LISTEN_ADDR: :8086
