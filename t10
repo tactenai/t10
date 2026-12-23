@@ -52,6 +52,10 @@ if [ -n "${T10_DEPLOY_IMAGE:-}" ]; then
 	state="${HOME}/.t10"
 	mkdir -p "$state"
 	chmod 700 "$state"
+	# The host's time zone, which the container can't read and Compose uses
+	# for the browser's pages (sandbox's browser_time_zone).
+	T10_HOST_TIME_ZONE=${T10_HOST_TIME_ZONE:-$(readlink /etc/localtime 2>/dev/null | sed -n 's|.*zoneinfo/||p')}
+	export T10_HOST_TIME_ZONE
 	envfile=$(mktemp)
 	trap 'rm -f "$envfile"' EXIT
 	env | grep -E '^[A-Za-z_][A-Za-z0-9_]*=' | grep -vE '^(PATH|HOME|PWD|OLDPWD|SHELL|USER|LOGNAME|TMPDIR|TERM|SHLVL|_)=' >"$envfile" || true
