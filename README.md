@@ -271,7 +271,7 @@ printf %s "$(cat env-host.key)" | shasum -a 256 | cut -c1-64   # goes in site_ke
 T10_ENV_HOST_KEY=$(cat env-host.key) T10_NETWORK=my-t10_default docker compose -f compose.env-host.yml up -d
 ```
 
-`T10_NETWORK` is the stack's network, `<name in t10.yaml>_default`. Set `SANDBOX_SITE_IMAGE` to the `t10-sandbox` image your release pins. A teammate hosted by t10 can't run on a stack at `127.0.0.1`, since its runner reaches t10 at a public address; a Mac host and the rest are in [t10-deploy's `docs/environment-hosts.md`](https://github.com/tactenai/t10-deploy/blob/main/docs/environment-hosts.md). It needs a t10-deploy and a release that have environment hosts, newer than the ones this repo pins now.
+`T10_NETWORK` is the stack's network, `<name in t10.yaml>_default`. Set `SANDBOX_SITE_IMAGE` to the `t10-sandbox` image your release pins. A teammate hosted by t10 can't run on a stack at `127.0.0.1`, since its runner reaches t10 at a public address; a Mac host and the rest are in [t10-deploy's `docs/environment-hosts.md`](https://github.com/tactenai/t10-deploy/blob/main/docs/environment-hosts.md).
 
 ---
 

@@ -1,6 +1,6 @@
 # Written by t10-deploy from t10.all.yaml: don't edit it, edit that file and run
 #   ./t10 render t10.all.yaml --out . --file compose.all.yml
-# Target compose, mode local, release v2026.12.23.
+# Target compose, mode local, release v2026.12.23.1.
 # Modules: core, gateway, control, ti, knowledge, memory, automations, voice, console.
 name: t10-all
 services:
@@ -32,7 +32,7 @@ services:
       postgres:
         condition: service_healthy
   seed:
-    image: ghcr.io/tactenai/auth-server:sha-f13f9df
+    image: ghcr.io/tactenai/auth-server:sha-0d353b5
     entrypoint:
       - /bin/sh
       - -c
@@ -66,7 +66,7 @@ services:
       databases:
         condition: service_completed_successfully
   auth-server:
-    image: ghcr.io/tactenai/auth-server:sha-f13f9df
+    image: ghcr.io/tactenai/auth-server:sha-0d353b5
     restart: unless-stopped
     environment:
       AUTH_PERMISSIONS_DIR: /etc/t10-auth/permissions
@@ -100,7 +100,7 @@ services:
       seed:
         condition: service_completed_successfully
   t10-collab:
-    image: ghcr.io/tactenai/t10-collab:sha-ea3b35e
+    image: ghcr.io/tactenai/t10-collab:sha-f0006f9
     restart: unless-stopped
     environment:
       DATABASE_URL: postgres://t10:quickstart-dev-password@postgres:5432/collab?sslmode=disable
@@ -172,7 +172,7 @@ services:
       ai-gateway-llm:
         condition: service_healthy
   workbench:
-    image: ghcr.io/tactenai/workbench:sha-2421afc
+    image: ghcr.io/tactenai/workbench:sha-09bfbbc
     restart: unless-stopped
     environment:
       DATABASE_URL: postgres://t10:quickstart-dev-password@postgres:5432/workbench?sslmode=disable
@@ -201,7 +201,7 @@ services:
       t10-collab:
         condition: service_healthy
   ai-gateway-llm:
-    image: ghcr.io/tactenai/ai-gateway:sha-aa84a45
+    image: ghcr.io/tactenai/ai-gateway:sha-6845fb1
     restart: unless-stopped
     # The image's own config.llm.yaml. Audit, the debug capture and control's last
     # feed are relative to the working directory, on the gateway-data volume.
@@ -246,7 +246,7 @@ services:
       t10-agent-control:
         condition: service_healthy
   ai-gateway-agent:
-    image: ghcr.io/tactenai/ai-gateway:sha-aa84a45
+    image: ghcr.io/tactenai/ai-gateway:sha-6845fb1
     restart: unless-stopped
     command: ["-config", "/app/config.agent.yaml"]
     environment:
@@ -271,7 +271,7 @@ services:
       agent-routes:
         condition: service_completed_successfully
   t10-agent-control:
-    image: ghcr.io/tactenai/t10-agent-control:sha-efa0520
+    image: ghcr.io/tactenai/t10-agent-control:sha-a2b01fa
     restart: unless-stopped
     environment:
       AGENT_CONTROL_LISTEN_ADDR: :8085
@@ -280,6 +280,8 @@ services:
       AUTH_URL: http://auth-server:8081
       WORKBENCH_URL: http://127.0.0.1:28083
       MODEL_KEY: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      # Seals hosted teammates' secrets; t10-sandbox reads them opened.
+      AGENT_SECRETS_KEY: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
       # Its own account: the gateway checks tenants' keys for it before it stores them.
       AUTH_CLIENT_SECRET: dev-only-t10-agent-control-service-secret-change-me
       MODEL_GATEWAY_URL: http://ai-gateway-llm:18080
@@ -294,7 +296,7 @@ services:
       auth-server:
         condition: service_healthy
   agent-routes:
-    image: ghcr.io/tactenai/t10-agent-control:sha-efa0520
+    image: ghcr.io/tactenai/t10-agent-control:sha-a2b01fa
     entrypoint:
       - /bin/sh
       - -c
@@ -316,7 +318,7 @@ services:
       t10-agent-control:
         condition: service_healthy
   t10-agents:
-    image: ghcr.io/tactenai/t10-agents:sha-9ab8c58
+    image: ghcr.io/tactenai/t10-agents:sha-6095cd3
     volumes:
       - agents-volume:/target
   agent-ti:
@@ -413,7 +415,7 @@ services:
       t10-collab:
         condition: service_healthy
   t10-automations:
-    image: ghcr.io/tactenai/t10-automations:sha-9affc7b
+    image: ghcr.io/tactenai/t10-automations:sha-df370d8
     restart: unless-stopped
     environment:
       AUTOMATIONS_LISTEN_ADDR: :18030
