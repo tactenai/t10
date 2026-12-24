@@ -58,6 +58,15 @@ modules:
   # code. It drives this machine's Docker through its socket, which is root on
   # the machine: run it only on your own.
   sandbox: off
+  # Work items' environments: classes a workflow stage may name, and the hosts
+  # that run them (a physical Mac, or a Linux machine: compose.env-host.yml
+  # runs one here). Each host's key's SHA-256 goes in site_keys.
+  # sandbox:
+  #   acknowledge: docker-socket
+  #   site_keys: "local-host:${T10_ENV_HOST_KEY_SHA256}"
+  #   environment_hosts: local-host
+  #   environment_classes:
+  #     - {name: linux-build, system: linux, image: ghcr.io/example/build:1}
   # sandbox:
   #   acknowledge: docker-socket
   #   network: "off"           # allowlist or public lets a tenant admin turn internet on per agent

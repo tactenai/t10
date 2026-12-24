@@ -259,6 +259,20 @@ A module that needs another turns it on, and `plan` says why: `ti` brings `gatew
 
 Every setting is in t10-deploy's [docs/modules.md](https://github.com/tactenai/t10-deploy/blob/main/docs/modules.md).
 
+### An environment host, optional
+
+A workflow stage can name an environment class, such as `linux-build` or `macos-xcode`, and a work item at that stage then gets an environment of that class, kept for the item across its stages, where Ti's workspace tools and teammates hosted by t10 work. Environments run on environment hosts: a physical Mac, or a Linux machine with Docker. `compose.env-host.yml` runs a Linux one on this machine, beside a stack `./t10 up` started with `sandbox` on. Nothing runs it unless you do:
+
+```sh
+openssl rand -hex 32 > env-host.key
+printf %s "$(cat env-host.key)" | shasum -a 256 | cut -c1-64   # goes in site_keys, as local-host:<hash>
+# in t10.yaml, under sandbox: site_keys, environment_hosts: local-host and environment_classes (see t10.example.yaml)
+./t10 up
+T10_ENV_HOST_KEY=$(cat env-host.key) T10_NETWORK=my-t10_default docker compose -f compose.env-host.yml up -d
+```
+
+`T10_NETWORK` is the stack's network, `<name in t10.yaml>_default`. Set `SANDBOX_SITE_IMAGE` to the `t10-sandbox` image your release pins. A teammate hosted by t10 can't run on a stack at `127.0.0.1`, since its runner reaches t10 at a public address; a Mac host and the rest are in [t10-deploy's `docs/environment-hosts.md`](https://github.com/tactenai/t10-deploy/blob/main/docs/environment-hosts.md). It needs a t10-deploy and a release that have environment hosts, newer than the ones this repo pins now.
+
 ---
 
 ## How it works

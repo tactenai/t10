@@ -17,6 +17,7 @@ lint:
 	docker compose -f compose.yml -f compose.dev.yml config -q
 	docker compose -f compose.yml -f scripted/compose.yml config -q
 	docker compose -f compose.all.yml config -q
+	T10_ENV_HOST_KEY=lint docker compose -f compose.env-host.yml config -q
 
 render:
 	./t10 render t10.light.yaml --out . --file compose.yml
