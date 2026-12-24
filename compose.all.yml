@@ -1,6 +1,6 @@
 # Written by t10-deploy from t10.all.yaml: don't edit it, edit that file and run
 #   ./t10 render t10.all.yaml --out . --file compose.all.yml
-# Target compose, mode local, release v2026.12.23.1.
+# Target compose, mode local, release v2026.12.24.
 # Modules: core, gateway, control, ti, knowledge, memory, automations, voice, console.
 name: t10-all
 services:
@@ -100,7 +100,7 @@ services:
       seed:
         condition: service_completed_successfully
   t10-collab:
-    image: ghcr.io/tactenai/t10-collab:sha-f0006f9
+    image: ghcr.io/tactenai/t10-collab:sha-695b880
     restart: unless-stopped
     environment:
       DATABASE_URL: postgres://t10:quickstart-dev-password@postgres:5432/collab?sslmode=disable
@@ -111,6 +111,9 @@ services:
       CODE_HOOK_KEY: dev-only-t10-collab-code-hooks-key-change-me
       GROUP_READERS: t10-memory
       AUTOMATIONS_URL: http://t10-automations:18030
+      # Collab reads the events other modules post here, so a work group's
+      # trigger can start a task from one (t10-collab's docs/signals.md).
+      EVENTS_FEED_URL: http://t10-automations:18030/internal/v1/events
     ports:
       - "127.0.0.1:28082:8082"
     healthcheck:
@@ -172,7 +175,7 @@ services:
       ai-gateway-llm:
         condition: service_healthy
   workbench:
-    image: ghcr.io/tactenai/workbench:sha-09bfbbc
+    image: ghcr.io/tactenai/workbench:sha-4f7b672
     restart: unless-stopped
     environment:
       DATABASE_URL: postgres://t10:quickstart-dev-password@postgres:5432/workbench?sslmode=disable
@@ -318,7 +321,7 @@ services:
       t10-agent-control:
         condition: service_healthy
   t10-agents:
-    image: ghcr.io/tactenai/t10-agents:sha-6095cd3
+    image: ghcr.io/tactenai/t10-agents:sha-4a29b7c
     volumes:
       - agents-volume:/target
   agent-ti:
@@ -415,7 +418,7 @@ services:
       t10-collab:
         condition: service_healthy
   t10-automations:
-    image: ghcr.io/tactenai/t10-automations:sha-df370d8
+    image: ghcr.io/tactenai/t10-automations:sha-cc545ed
     restart: unless-stopped
     environment:
       AUTOMATIONS_LISTEN_ADDR: :18030
@@ -429,6 +432,8 @@ services:
       RUN_RESULTS: collab=http://t10-collab:8082
       # The modules whose service tokens may post events, each about its own items.
       EVENT_SOURCES: t10-collab=collab:work
+      # The services whose service tokens may read the feed of accepted events.
+      EVENT_READERS: t10-collab
       AGENT_CONTROL_URL: http://t10-agent-control:8085
     ports:
       - "127.0.0.1:28030:18030"
