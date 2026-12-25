@@ -73,7 +73,8 @@
      "collab:work_move",
      "collab:work_resume",
      "collab:work_report",
-     "collab:work_signals"
+     "collab:work_signals",
+     "memory:memory_context"
     ]
    },
    "open": true
