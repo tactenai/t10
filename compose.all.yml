@@ -1,6 +1,6 @@
 # Written by t10-deploy from t10.all.yaml: don't edit it, edit that file and run
 #   ./t10 render t10.all.yaml --out . --file compose.all.yml
-# Target compose, mode local, release v2026.12.24.2.
+# Target compose, mode local, release v2026.12.25.1.
 # Modules: core, gateway, control, ti, knowledge, memory, automations, voice, console.
 name: t10-all
 services:
@@ -418,7 +418,7 @@ services:
       t10-collab:
         condition: service_healthy
   t10-automations:
-    image: ghcr.io/tactenai/t10-automations:sha-8a4329c
+    image: ghcr.io/tactenai/t10-automations:sha-fe50695
     restart: unless-stopped
     environment:
       AUTOMATIONS_LISTEN_ADDR: :18030
@@ -434,6 +434,8 @@ services:
       EVENT_SOURCES: t10-collab=collab:work
       # The services whose service tokens may read the feed of accepted events.
       EVENT_READERS: t10-collab
+      # The run records' readers: operators' tools and the console.
+      AUDIT_READERS: t10-console
       AGENT_CONTROL_URL: http://t10-agent-control:8085
     ports:
       - "127.0.0.1:28030:18030"
@@ -496,7 +498,7 @@ services:
       ai-gateway-llm:
         condition: service_healthy
   t10-console:
-    image: ghcr.io/tactenai/t10-console:sha-bb57248
+    image: ghcr.io/tactenai/t10-console:sha-d8afcc8
     restart: unless-stopped
     environment:
       CONSOLE_LISTEN_ADDR: :8086
