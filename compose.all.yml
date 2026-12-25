@@ -1,6 +1,6 @@
 # Written by t10-deploy from t10.all.yaml: don't edit it, edit that file and run
 #   ./t10 render t10.all.yaml --out . --file compose.all.yml
-# Target compose, mode local, release v2026.12.25.1.
+# Target compose, mode local, release v2026.12.25.2.
 # Modules: core, gateway, control, ti, knowledge, memory, automations, voice, console.
 name: t10-all
 services:
@@ -175,7 +175,7 @@ services:
       ai-gateway-llm:
         condition: service_healthy
   workbench:
-    image: ghcr.io/tactenai/workbench:sha-4f7b672
+    image: ghcr.io/tactenai/workbench:sha-d4e8f20
     restart: unless-stopped
     environment:
       DATABASE_URL: postgres://t10:quickstart-dev-password@postgres:5432/workbench?sslmode=disable
@@ -321,7 +321,7 @@ services:
       t10-agent-control:
         condition: service_healthy
   t10-agents:
-    image: ghcr.io/tactenai/t10-agents:sha-4a29b7c
+    image: ghcr.io/tactenai/t10-agents:sha-acde32d
     volumes:
       - agents-volume:/target
   agent-ti:
@@ -397,7 +397,7 @@ services:
       t10-agent-control:
         condition: service_healthy
   t10-memory:
-    image: ghcr.io/tactenai/t10-memory:sha-999be1a
+    image: ghcr.io/tactenai/t10-memory:sha-4c789ac
     restart: unless-stopped
     environment:
       MEMORY_LISTEN_ADDR: :18250
