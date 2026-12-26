@@ -19,7 +19,7 @@ Large companies have platform teams for this. t10 is that platform, ready on day
 
 <sub>Paused? GitHub pauses animations when your system's Reduce Motion setting is on. Press play on the image.</sub>
 
-**[Watch the two-minute tour](docs/videos/t10-tour.mp4)**: setup, four people working with the assistant, a team workflow and the audit of model calls.
+**[Watch the two-minute tour](#see-it-working)** further down this page: setup, four people working with the assistant, a team workflow and the audit of model calls.
 
 **Try it now** ([中文说明](README.zh-CN.md), [architecture](ARCHITECTURE.md)):
 
@@ -54,7 +54,9 @@ Large companies have platform teams for this. t10 is that platform, ready on day
 
 ### See it working
 
-[![Watch the two-minute tour of t10: a task moving through a work group's workflow, from Triage to Approve](docs/images/t10-tour-poster.jpg)](docs/videos/t10-tour.mp4)
+![A two-minute tour of t10: setup, an assistant answering from tasks and company documents, Undo and Confirm, a team workflow, and the audit of model calls](docs/images/t10-tour.gif)
+
+<sub>It plays by itself and repeats. For full quality with pause and seek, [download the video](https://github.com/tactenai/t10/raw/main/docs/videos/t10-tour.mp4) (MP4, 4 MB).</sub>
 
 The tour (2:08, captions, no sound) was recorded on the [full stack](#run-everything) at release v2026.12.26, with Claude as the model. The answers are the agent's own and aren't sped up. The people, tasks and documents are sample data, the same kind the hosted demo has: your own install starts empty.
 
@@ -234,7 +236,7 @@ docker compose -f compose.all.yml up -d --wait
 
 > **Using `compose.all.yml`?** Add `-f compose.all.yml` to every `docker compose` command in this README. The ports it publishes are listed at the top of that file, and the platform console is at <http://127.0.0.1:28020>. Model calls go through `ai-gateway`, which keeps an audit of them in Postgres for the console's **Model calls** page. `FAST_MODEL_NAME` and `SMART_MODEL_NAME` in `.env` name your provider's models. Voice messages and live calls need speech keys as well: see [Voice](#voice-full-stack).
 
-To see the full stack in use first, [watch the tour](docs/videos/t10-tour.mp4). Then, signed in as the administrator:
+To see the full stack in use first, [watch the tour](#see-it-working). Then, signed in as the administrator:
 
 1. **Add an agent teammate.** In **Administration** → **Agents**, open **Ti Assistant**, press **New agent teammate**, then send it a task.
 2. **Ask your documents.** Upload one under **Knowledge**, start a conversation with **Ti Assistant** and ask about it.
