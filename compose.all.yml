@@ -1,6 +1,6 @@
 # Written by t10-deploy from t10.all.yaml: don't edit it, edit that file and run
 #   ./t10 render t10.all.yaml --out . --file compose.all.yml
-# Target compose, mode local, release v2026.12.25.4.
+# Target compose, mode local, release v2026.12.25.5.
 # Modules: core, gateway, control, ti, knowledge, memory, automations, voice, console.
 name: t10-all
 services:
@@ -175,7 +175,7 @@ services:
       ai-gateway-llm:
         condition: service_healthy
   workbench:
-    image: ghcr.io/tactenai/workbench:sha-5a84e44
+    image: ghcr.io/tactenai/workbench:sha-1fd34cc
     restart: unless-stopped
     environment:
       DATABASE_URL: postgres://t10:quickstart-dev-password@postgres:5432/workbench?sslmode=disable
@@ -204,7 +204,7 @@ services:
       t10-collab:
         condition: service_healthy
   ai-gateway-llm:
-    image: ghcr.io/tactenai/ai-gateway:sha-b0f081c
+    image: ghcr.io/tactenai/ai-gateway:sha-2516c5a
     restart: unless-stopped
     # The image's own config.llm.yaml. Audit, the debug capture and control's last
     # feed are relative to the working directory, on the gateway-data volume.
@@ -249,7 +249,7 @@ services:
       t10-agent-control:
         condition: service_healthy
   ai-gateway-agent:
-    image: ghcr.io/tactenai/ai-gateway:sha-b0f081c
+    image: ghcr.io/tactenai/ai-gateway:sha-2516c5a
     restart: unless-stopped
     command: ["-config", "/app/config.agent.yaml"]
     environment:
@@ -274,7 +274,7 @@ services:
       agent-routes:
         condition: service_completed_successfully
   t10-agent-control:
-    image: ghcr.io/tactenai/t10-agent-control:sha-3e6f3c2
+    image: ghcr.io/tactenai/t10-agent-control:sha-51f6d1b
     restart: unless-stopped
     environment:
       AGENT_CONTROL_LISTEN_ADDR: :8085
@@ -299,7 +299,7 @@ services:
       auth-server:
         condition: service_healthy
   agent-routes:
-    image: ghcr.io/tactenai/t10-agent-control:sha-3e6f3c2
+    image: ghcr.io/tactenai/t10-agent-control:sha-51f6d1b
     entrypoint:
       - /bin/sh
       - -c
@@ -321,11 +321,11 @@ services:
       t10-agent-control:
         condition: service_healthy
   t10-agents:
-    image: ghcr.io/tactenai/t10-agents:sha-6d8eed9
+    image: ghcr.io/tactenai/t10-agents:sha-d517142
     volumes:
       - agents-volume:/target
   agent-ti:
-    image: ghcr.io/tactenai/agent-ti:sha-51ded47
+    image: ghcr.io/tactenai/agent-ti:sha-a4a8842
     restart: unless-stopped
     environment:
       DEFAULT_AGENT: ti
@@ -498,7 +498,7 @@ services:
       ai-gateway-llm:
         condition: service_healthy
   t10-console:
-    image: ghcr.io/tactenai/t10-console:sha-ddefea9
+    image: ghcr.io/tactenai/t10-console:sha-3d5e8a2
     restart: unless-stopped
     environment:
       CONSOLE_LISTEN_ADDR: :8086
