@@ -1,6 +1,6 @@
 # Written by t10-deploy from t10.all.yaml: don't edit it, edit that file and run
 #   ./t10 render t10.all.yaml --out . --file compose.all.yml
-# Target compose, mode local, release v2026.12.26.
+# Target compose, mode local, release v2026.12.26.1.
 # Modules: core, gateway, control, ti, knowledge, memory, automations, voice, console.
 name: t10-all
 services:
@@ -428,6 +428,11 @@ services:
       AUTH_CLIENT_SECRET: dev-only-t10-automations-service-secret-change-me
       # The router when the gateway is on, the default harness without it.
       AGENT_URL: http://ai-gateway-agent:18090/agent
+      # What a consent asks for, a person's or an agent teammate's: no more than
+      # this deployment's clients.yaml allows, or auth-server refuses it whole.
+      # The service's own defaults name the tool gateway and workspaces.
+      AUTOMATION_AUDIENCES: ai-gateway,agent-pi,agent-ti,t10-collab,t10-knowledge,t10-memory,ai-gateway-llm
+      AGENT_ACCOUNT_ACTIONS: agent:use,work:read,work:write,work:send,memory:read,memory:act
       # How each firing about a collab item ended goes back to collab.
       RUN_RESULTS: collab=http://t10-collab:8082
       # The modules whose service tokens may post events, each about its own items.
