@@ -15,11 +15,9 @@ A team of ten can get an agent to answer questions in an afternoon. Getting it t
 
 Large companies have platform teams for this. t10 is that platform, ready on day one, so your team writes only what makes its agents its own: instructions, tools and your business logic.
 
-![Asking the Ti Assistant for a task: it creates it in seconds, Home lists it under Done for you, and Undo takes it back](docs/images/t10-demo.gif)
+https://github.com/user-attachments/assets/e410b587-e6f3-4b12-9950-43119adadbb2
 
-<sub>Paused? GitHub pauses animations when your system's Reduce Motion setting is on. Press play on the image.</sub>
-
-**[Watch the two-minute tour](#see-it-working)** further down this page: setup, four people working with the assistant, a team workflow and the audit of model calls.
+<sub>A two-minute tour: setup, four people working with the assistant, a team workflow and the audit of model calls. [What happens when](#see-it-working). No player above? [Download the video](https://github.com/tactenai/t10/raw/main/docs/videos/t10-tour.mp4) (MP4, 4 MB).</sub>
 
 **Try it now** ([中文说明](README.zh-CN.md), [architecture](ARCHITECTURE.md)):
 
@@ -54,11 +52,7 @@ Large companies have platform teams for this. t10 is that platform, ready on day
 
 ### See it working
 
-https://github.com/user-attachments/assets/e410b587-e6f3-4b12-9950-43119adadbb2
-
-<sub>No player above? [Download the video](https://github.com/tactenai/t10/raw/main/docs/videos/t10-tour.mp4) (MP4, 4 MB).</sub>
-
-The tour (2:08, captions, no sound) was recorded on the [full stack](#run-everything) at release v2026.12.26, with Claude as the model. The answers are the agent's own and aren't sped up. The people, tasks and documents are sample data, the same kind the hosted demo has: your own install starts empty.
+The video at the top of this page (2:08, captions, no sound) was recorded on the [full stack](#run-everything) at release v2026.12.26, with Claude as the model. The answers are the agent's own and aren't sped up. The people, tasks and documents are sample data, the same kind the hosted demo has: your own install starts empty.
 
 | Time | What happens |
 | --- | --- |
