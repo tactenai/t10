@@ -12,7 +12,7 @@
 
 大公司有平台团队做这些。t10 就是这样一个平台，第一天就能用，你的团队只需要写让智能体成为"你们的"那部分：指令、工具和业务逻辑。
 
-https://github.com/user-attachments/assets/e410b587-e6f3-4b12-9950-43119adadbb2
+https://github.com/user-attachments/assets/341ac94d-b9f8-455b-bdc7-1fd6a91374c0
 
 **两分钟演示**（英文字幕，无声；也可[下载视频](https://github.com/tactenai/t10/raw/main/docs/videos/t10-tour.mp4)）：启动、四位同事使用助手（提问、查公司文档、撤销、确认）、工作组流程，以及模型调用审计。视频在完整版 v2026.12.26 上录制，回答由智能体实时生成，未加速；其中的人员、任务和文档是示例数据，自己安装后是空的。
 

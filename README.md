@@ -15,9 +15,9 @@ A team of ten can get an agent to answer questions in an afternoon. Getting it t
 
 Large companies have platform teams for this. t10 is that platform, ready on day one, so your team writes only what makes its agents its own: instructions, tools and your business logic.
 
-https://github.com/user-attachments/assets/e410b587-e6f3-4b12-9950-43119adadbb2
+https://github.com/user-attachments/assets/341ac94d-b9f8-455b-bdc7-1fd6a91374c0
 
-<sub>A two-minute tour: setup, four people working with the assistant, a team workflow and the audit of model calls. [What happens when](#see-it-working). No player above? [Download the video](https://github.com/tactenai/t10/raw/main/docs/videos/t10-tour.mp4) (MP4, 4 MB).</sub>
+<sub>A two-minute tour: setup, four people working with the assistant, a team workflow and the audit of model calls. [What happens when](#see-it-working). No player above? [Download the video](https://github.com/tactenai/t10/raw/main/docs/videos/t10-tour.mp4) (MP4, 5 MB).</sub>
 
 **Try it now** ([中文说明](README.zh-CN.md), [architecture](ARCHITECTURE.md)):
 
