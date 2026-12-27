@@ -54,9 +54,9 @@ Large companies have platform teams for this. t10 is that platform, ready on day
 
 ### See it working
 
-![A two-minute tour of t10: setup, an assistant answering from tasks and company documents, Undo and Confirm, a team workflow, and the audit of model calls](docs/images/t10-tour.gif)
+https://github.com/user-attachments/assets/e410b587-e6f3-4b12-9950-43119adadbb2
 
-<sub>It plays by itself and repeats. For full quality with pause and seek, [download the video](https://github.com/tactenai/t10/raw/main/docs/videos/t10-tour.mp4) (MP4, 4 MB).</sub>
+<sub>No player above? [Download the video](https://github.com/tactenai/t10/raw/main/docs/videos/t10-tour.mp4) (MP4, 4 MB).</sub>
 
 The tour (2:08, captions, no sound) was recorded on the [full stack](#run-everything) at release v2026.12.26, with Claude as the model. The answers are the agent's own and aren't sped up. The people, tasks and documents are sample data, the same kind the hosted demo has: your own install starts empty.
 
