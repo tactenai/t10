@@ -15,9 +15,9 @@ A team of ten can get an agent to answer questions in an afternoon. Getting it t
 
 Large companies have platform teams for this. t10 is that platform, ready on day one, so your team writes only what makes its agents its own: instructions, tools and your business logic.
 
-https://github.com/user-attachments/assets/341ac94d-b9f8-455b-bdc7-1fd6a91374c0
+https://github.com/user-attachments/assets/458fe491-8eac-43ac-9e9f-4666b4a2b2ba
 
-<sub>A two-minute tour: setup, four people working with the assistant, a team workflow and the audit of model calls. [What happens when](#see-it-working). No player above? [Download the video](https://github.com/tactenai/t10/raw/main/docs/videos/t10-tour.mp4) (MP4, 5 MB).</sub>
+<sub>A three-minute tour: setup, five people working with the assistant, code and a web browser in its sandbox, a team workflow and the audit of model calls. [What happens when](#see-it-working). No player above? [Download the video](https://github.com/tactenai/t10/raw/main/docs/videos/t10-tour.mp4) (MP4, 5 MB).</sub>
 
 **Try it now** ([中文说明](README.zh-CN.md), [architecture](ARCHITECTURE.md)):
 
@@ -52,7 +52,7 @@ https://github.com/user-attachments/assets/341ac94d-b9f8-455b-bdc7-1fd6a91374c0
 
 ### See it working
 
-The video at the top of this page (2:08, captions, no sound) was recorded on the [full stack](#run-everything) at release v2026.12.26, with Claude as the model. The answers are the agent's own and aren't sped up. The people, tasks and documents are sample data, the same kind the hosted demo has: your own install starts empty.
+The video at the top of this page (3:22, captions, no sound) was recorded on the [full stack](#run-everything) at release v2026.12.26, with Claude as the model. The sandbox part also has the optional `sandbox` module on, with internet access and web browsing allowed: [choose what runs](#choose-what-runs) to add it. The answers are the agent's own and aren't sped up. The people, tasks and documents are sample data, the same kind the hosted demo has: your own install starts empty.
 
 | Time | What happens |
 | --- | --- |
@@ -61,8 +61,10 @@ The video at the top of this page (2:08, captions, no sound) was recorded on the
 | 0:36 | **Know:** Carol gets an answer from the company's refund policy, with its source |
 | 0:53 | **Undo:** Dave has a task created, then takes it back |
 | 1:10 | **Confirm:** Erin's comment waits until she confirms it |
-| 1:31 | **Team:** a refund moves through a work group's workflow to its approver |
-| 1:52 | **Audit:** the platform console lists every model call |
+| 1:31 | **Sandbox:** Frank attaches 2,400 orders; the assistant writes and runs code to find the late carrier, corrects its own chart and hands it over as a file |
+| 2:20 | **Sandbox browser:** Erin watches live as it opens a web page and answers from it |
+| 2:45 | **Team:** a refund moves through a work group's workflow to its approver |
+| 3:06 | **Audit:** the platform console lists every model call |
 
 The [hosted demo](#try-the-hosted-demo) is seeded as a small company, **Acme**, with tasks, a work group and six company documents. Sign in as one of its people, pick the **Ti Assistant**, and paste their line:
 
