@@ -296,7 +296,7 @@ Every stack is one config file that [t10-deploy](https://github.com/tactenai/t10
 - A config names the **modules** that are on (`core`, `gateway`, `control`, `ti`, `knowledge`, `memory`, `automations`, `voice`, `console`, `tools`, `sandbox`, `external-agents`), their settings, and a **release**.
 - A **release** pins every image by the commit it was built from. This repository's tags share the release's name.
 - A module needed by another is turned on with the reason. The lists several services share (module URLs, harness clients, routes) are built from the modules that are on.
-- `compose.yml` and `compose.all.yml` here are rendered from `t10.light.yaml` and `t10.all.yaml`; `./t10 init` writes your own config. See [README.md](README.md#choose-what-runs).
+- `compose.yml` and `compose.all.yml` here are rendered from `t10.light.yaml` and `t10.all.yaml`; `./t10 init` writes your own config. See [README.md](docs/configure.md#choose-what-runs).
 
 Each image is built for amd64 and arm64 and published to GitHub Container Registry.
 

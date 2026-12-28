@@ -33,7 +33,7 @@ To give the agent a place in the team instead, press **New agent teammate** on t
 
 ## 2. Connect tools you already have
 
-If your systems already speak [MCP](https://modelcontextprotocol.io), a tenant admin can add them as **Connectors**, and the agent uses their tools with the same per-person grants. Connectors need the `tools` module, which `compose.all.yml` doesn't run, so turn it on with `./t10` ([README, Choose what runs](../README.md#choose-what-runs)):
+If your systems already speak [MCP](https://modelcontextprotocol.io), a tenant admin can add them as **Connectors**, and the agent uses their tools with the same per-person grants. Connectors need the `tools` module, which `compose.all.yml` doesn't run, so turn it on with `./t10` ([Choose what runs](configure.md#choose-what-runs)):
 
 ```sh
 ./t10 init      # or copy t10.example.yaml to t10.yaml, and set tools: on
