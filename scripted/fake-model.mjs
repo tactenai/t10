@@ -8,7 +8,11 @@ const seen = [];
 createServer(async (req, res) => {
 	if (req.url === "/seen") return res.end(JSON.stringify(seen));
 	let raw = "";
-	for await (const part of req) raw += part;
+	try {
+		for await (const part of req) raw += part;
+	} catch {
+		return; // the caller cancelled: only this request ends, not the model
+	}
 	const { messages, tools = [] } = JSON.parse(raw);
 	const last = messages.at(-1);
 	seen.push(...Object.keys(req.headers).filter((name) => ["x-user-id", "x-tenant-id", "x-session-id", "x-turn-id"].includes(name)));
