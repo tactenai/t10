@@ -1,6 +1,6 @@
 # t10: AI agents that do real work for your team
 
-**A self-hosted platform with the hard parts already built: agents that act with each person's own permissions, undo and confirm on what they do, sandboxes, company knowledge, live calls, and an audit of every model call.**
+**A self-hosted AI agent platform with an open-source core and the hard parts already built: agents that act with each person's own permissions through MCP tools, undo and confirm on what they do, sandboxes, company knowledge, live voice calls, and an audit of every model call.**
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](#whats-open-source)
 [![Runs on](https://img.shields.io/badge/runs%20on-Docker%20Compose-2496ED)](#run-it-yourself)
@@ -161,7 +161,7 @@ When the model calls a tool, `agent-pi` mints a short-lived token from a grant t
 
 The [light stack](#run-it-yourself) is built entirely from open-source repositories under Apache 2.0: [workbench](https://github.com/tactenai/workbench), [auth-server](https://github.com/tactenai/auth-server), [agent-pi](https://github.com/tactenai/agent-pi) and [t10-collab](https://github.com/tactenai/t10-collab). So are [agent-ti](https://github.com/tactenai/agent-ti), [t10-livekit-agent](https://github.com/tactenai/t10-livekit-agent), [t10-deploy](https://github.com/tactenai/t10-deploy), [t10-modkit](https://github.com/tactenai/t10-modkit), [t10-template](https://github.com/tactenai/t10-template) and [t10-mac-client](https://github.com/tactenai/t10-mac-client).
 
-The [full stack](#run-everything) adds services that ship as prebuilt images only, for now: `ai-gateway`, `t10-agent-control`, `t10-automations`, `t10-console`, `t10-knowledge`, `t10-memory` and the `t10-agents` configuration. The operations add-on is a separate paid product.
+The [full stack](#run-everything) adds services that ship as prebuilt images only, for now: `ai-gateway`, `t10-agent-control`, `t10-automations`, `t10-console`, `t10-knowledge`, `t10-memory` and the `t10-agents` configuration. So does the optional `t10-sandbox`. The operations add-on is a separate paid product.
 
 ## Documentation
 
